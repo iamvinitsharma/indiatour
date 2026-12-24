@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import MonthGuide from '../components/MonthGuide.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { regions } from '../data/regions';
+const crumbs = [{ name: 'Best time to visit India', href: '/best-time-to-visit-india/' }];
+const faq = [
+  { q: 'What is the best month to visit India?', a: 'February is arguably the best all-round month: warm, dry weather across Rajasthan, the Golden Triangle, Kerala and Goa, with improving wildlife sightings. October to March is the main season.' },
+  { q: 'Is it worth visiting India during the monsoon?', a: 'Yes, for the right trip. Ladakh and Spiti are at their best from June to September, Kerala’s monsoon is ideal for Ayurveda, and Rajasthan’s lakes and landscapes turn green. Expect some rain and fewer crowds.' },
+  { q: 'When is the best time for a tiger safari?', a: 'Parks open in October; February to May offers the best sightings as animals gather at waterholes. Core zones close during the monsoon, roughly July to September.' },
+  { q: 'When are Holi and Diwali?', a: 'Both follow the Hindu lunar calendar. Holi falls in February or March, and Diwali in October or November. Exact dates change each year.' },
+];
+---
+<Base title="Best Time to Visit India: Month-by-Month Guide" description="When to visit India, region by region and month by month — weather, festivals such as Holi, Diwali and the Pushkar Camel Fair, wildlife seasons and suggested journeys." crumbs={crumbs} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <PageHero title="The best time to visit India" lede="For most of India, October to March is ideal. But the Himalaya, the tiger parks and the coast each have their own seasons. Choose a month to see where to go." image="hero/hero-kerala" crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap"><MonthGuide /></div></section>
+  <section class="section on-sand">
+    <div class="wrap">
+      <h2 class="h">Region by region</h2>
+      <dl class="regions">{regions.map((r) => <div><dt><a href={`/regions/${r.slug}/`}>{r.name}</a></dt><dd>{r.best}</dd></div>)}</dl>
+    </div>
+  </section>
+  <section class="section"><div class="wrap two"><h2 class="h">Common questions</h2><Faq items={faq} /></div></section>
+  <FinalCta />
+</Base>
+<style>
+  .h { font-size: var(--step-4); margin-bottom: 2.5rem; }
+  .regions { display: grid; grid-template-columns: repeat(auto-fill, minmax(17.5rem, 1fr)); gap: 0 3rem; margin: 0; }
+  .regions div { border-top: 1px solid var(--line); padding: 1.3rem 0; }
+  dt { font-family: var(--serif); font-size: 1.4rem; margin-bottom: .4rem; } dt a { text-decoration: none; }
+  dd { margin: 0; color: var(--ink-soft); }
+  .two { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,20 @@
+[
+ {
+  "file": "public/video/taj-mahal.webm",
+  "title": "File:Taj Mahal.webm",
+  "artist": "Jwslubbock",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal.webm",
+  "note": "720p VP9 transcode served by Wikimedia Commons"
+ },
+ {
+  "file": "public/video/pangong-ladakh.webm",
+  "title": "File:PANGONG LAKE , LEH LADAKH.webm",
+  "artist": "Tseringangchuk502",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "source": "https://commons.wikimedia.org/wiki/File:PANGONG_LAKE_,_LEH_LADAKH.webm",
+  "note": "720p VP9 transcode served by Wikimedia Commons"
+ }
+]

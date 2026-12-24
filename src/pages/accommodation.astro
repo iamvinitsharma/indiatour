@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { stays } from '../data/content';
+const crumbs = [{ name: 'Places to stay', href: '/accommodation/' }];
+---
+<Base title="Where to Stay in India: Palaces, Lodges & Boutique Hotels" description="Heritage palaces, luxury hotels, boutique havelis, desert camps, jungle lodges, Himalayan retreats, beach resorts, houseboats and homestays across India." crumbs={crumbs}>
+  <PageHero title="Stay somewhere unforgettable." lede="We choose every hotel for character, comfort and how it fits your journey. Specific properties are proposed once we know your dates and style." image="stays/heritage-palaces" crumbs={crumbs} />
+  <section class="section-tight">
+    <div class="wrap grid">
+      {stays.map((s, i) => (
+        <article id={s.slug} class:list={['stay', `s${i % 5}`]} data-reveal data-delay={(i % 3) * 100}>
+          <div class="frame img-zoom"><Photo src={s.image} widths={[600, 1000]} sizes="(max-width: 800px) 92vw, 45vw" /></div>
+          <h2>{s.name}</h2>
+          <p class="muted">{s.line}</p>
+          <p class="small where">Typical locations: {s.where}</p>
+        </article>
+      ))}
+    </div>
+    <div class="wrap"><p class="small muted note">Photographs illustrate types of accommodation and are not specific partner hotels. We do not claim partnerships with any hotel shown.</p></div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4rem 2rem; }
+  .stay { grid-column: span 6; }
+  .s0 { grid-column: 1 / 8; } .s1 { grid-column: 9 / 13; margin-top: 6rem; }
+  .s2, .s3, .s4 { grid-column: span 4; }
+  .stay .frame { aspect-ratio: 4 / 3; margin-bottom: 1.2rem; }
+  .s1 .frame { aspect-ratio: 3 / 4; }
+  .stay h2 { font-size: var(--step-3); margin-bottom: .5rem; }
+  .where { color: var(--marigold-ink); }
+  .note { margin: 4rem 0 2rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } .stay, .s0, .s1, .s2, .s3, .s4 { grid-column: auto; margin-top: 0; } }
+</style>

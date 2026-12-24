@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const crumbs = [{ name: 'Booking and Cancellation Policy', href: '/booking-conditions/' }];
+---
+<Base title="Booking and Cancellation Policy" description="How bookings, payments, changes and cancellations work." crumbs={crumbs}>
+  <PageHero variant="plain" title="Booking and Cancellation Policy" lede="How bookings, payments, changes and cancellations work." crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap prose">
+    <p class="sample-note">Placeholder — legal text must be drafted and approved by a qualified adviser before launch.</p>
+    <p>This page will set out how a booking is confirmed, deposit and balance schedules, payment methods, amendment and cancellation charges, what happens if we need to change your trip, travel insurance requirements, and any financial-protection arrangements once confirmed.</p>
+    <h2>Contact</h2>
+    <p>Questions about this page can be sent through our <a href="/contact/">contact page</a>.</p>
+  </div></section>
+</Base>
+<style>.section-tight { padding-bottom: 6rem; }</style>

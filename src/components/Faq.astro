@@ -1,0 +1,26 @@
+---
+interface Props { items: { q: string; a: string }[]; schema?: boolean }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map((f) => (
+    <details data-anim>
+      <summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+      <div class="acc-body"><p>{f.a}</p></div>
+    </details>
+  ))}
+</div>
+<style>
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { list-style: none; display: flex; justify-content: space-between; gap: 2rem; align-items: center; padding: 1.4rem 0; cursor: pointer; font-family: var(--serif); font-size: var(--step-1); }
+  summary::-webkit-details-marker { display: none; }
+  summary i { width: .875rem; height: .875rem; position: relative; flex: none; }
+  summary i::before, summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform .4s var(--ease); }
+  summary i::after { transform: rotate(90deg); }
+  details[open] summary i::after { transform: rotate(0); }
+  .acc-body { overflow: hidden; }
+  .acc-body p { padding-bottom: 1.4rem; max-width: 68ch; color: var(--ink-soft); margin: 0; }
+  :global(.on-dark) .faq, :global(.on-dark) details { border-color: var(--line-light); }
+  :global(.on-dark) .acc-body p { color: rgba(242,238,231,.78); }
+</style>

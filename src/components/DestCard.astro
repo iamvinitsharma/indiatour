@@ -1,0 +1,17 @@
+---
+import Photo from './Photo.astro';
+import type { Destination } from '../data/destinations';
+interface Props { d: Destination; ratio?: string; sizes?: string; showTag?: boolean }
+const { d, ratio = '3 / 4', sizes = '(max-width: 700px) 80vw, 25vw', showTag = true } = Astro.props;
+---
+<a href={`/destinations/${d.slug}/`} class="dest-card">
+  <div class="frame img-zoom" style={`aspect-ratio:${ratio}`}><Photo src={`destinations/${d.slug}`} sizes={sizes} widths={[400, 700, 1000]} /></div>
+  <h3>{d.name}</h3>
+  {showTag && <p class="small muted">{d.tagline}</p>}
+</a>
+<style>
+  .dest-card { display: grid; gap: 0.7rem; text-decoration: none; }
+  h3 { font-size: var(--step-1); margin-top: 0.3rem; }
+  p { margin: 0; }
+  .dest-card:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+</style>

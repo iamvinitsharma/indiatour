@@ -1,0 +1,14 @@
+# dependencies and build output
+node_modules/
+dist/
+.astro/
+
+# local tool settings
+.claude/
+
+# environment and OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+npm-debug.log*

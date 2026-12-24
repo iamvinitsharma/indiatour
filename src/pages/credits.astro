@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import credits from '../data/imageCredits.json';
+import videos from '../data/videoCredits.json';
+const crumbs = [{ name: 'Image credits', href: '/credits/' }];
+const rows = Object.entries(credits as Record<string, { title: string; artist: string; license: string; licenseUrl: string; source: string }>);
+---
+<Base title="Image Credits and Licences" description="Photographers and licences for images used on this website." crumbs={crumbs}>
+  <PageHero variant="plain" title="Image credits" lede="Photographs and video are used under open licences from Wikimedia Commons. Thank you to every photographer and filmmaker listed here." crumbs={crumbs} />
+  <div class="wrap tbl-wrap">
+    <h2>Map data</h2>
+    <p class="small">India state boundaries by the <a href="https://github.com/datameet/maps" rel="noopener">DataMeet India community</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener license">CC BY 4.0</a>. Simplified and grouped into travel regions for this site. Boundaries are indicative.</p>
+    <h2>Video</h2>
+    <table>
+      <thead><tr><th scope="col">Used for</th><th scope="col">Clip</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead>
+      <tbody>{videos.map((v) => <tr><td>Homepage video</td><td><a href={v.source} rel="noopener">{v.title}</a></td><td>{v.artist}</td><td><a href={v.licenseUrl} rel="noopener license">{v.license}</a></td></tr>)}</tbody>
+    </table>
+    <h2>Photographs</h2>
+    <table>
+      <thead><tr><th scope="col">Used for</th><th scope="col">Photograph</th><th scope="col">Author</th><th scope="col">Licence</th></tr></thead>
+      <tbody>{rows.map(([k, c]) => <tr><td>{k}</td><td><a href={c.source} rel="noopener">{c.title}</a></td><td>{c.artist || 'See source'}</td><td>{c.licenseUrl ? <a href={c.licenseUrl} rel="noopener license">{c.license}</a> : c.license}</td></tr>)}</tbody>
+    </table>
+  </div>
+</Base>
+<style>
+  .tbl-wrap { overflow-x: auto; padding-bottom: 6rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  th, td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-weight: 600; }
+  h2 { font-size: var(--step-2); margin: 3rem 0 1rem; }
+  td:nth-child(2) { max-width: 22.5rem; word-break: break-word; }
+</style>

@@ -1,0 +1,34 @@
+---
+// Renders a local, build-optimised photograph by key (e.g. "destinations/agra").
+// Falls back to a tinted placeholder if the image file is missing.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import credits from '../data/imageCredits.json';
+
+interface Props {
+  src: string; alt?: string; widths?: number[]; sizes?: string; class?: string;
+  loading?: 'lazy' | 'eager'; priority?: boolean; style?: string;
+}
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.jpg', { eager: true });
+const { src, alt, widths = [480, 800, 1200, 1600], sizes = '100vw', class: cls, loading = 'lazy', priority = false, style } = Astro.props;
+const mod = files[`/src/assets/images/${src}.jpg`];
+// HD output: add 1.5x and 2x versions of every requested width (for retina and large screens),
+// plus full-screen sizes, never wider than the original photo
+const srcW = mod?.default.width ?? 0;
+const hd = [...new Set(widths.flatMap((w) => [w, Math.round(w * 1.5), w * 2]).concat([1920, 2560, 3200]))]
+  .map((w) => Math.min(w, srcW, 3840)).filter((w, i, a) => w > 0 && a.indexOf(w) === i).sort((x, y) => x - y);
+// Frames often crop a landscape photo into a taller shape, so the photo is drawn wider than its frame:
+// ask for 1.6x the frame's width (never more than a full screen) so it stays sharp
+const hdSizes = sizes.trim() === '100vw' ? sizes : sizes.replace(/(\d+(?:\.\d+)?)vw/g, (_, v) => `${Math.min(100, Math.round(+v * 1.6))}vw`);
+const c = (credits as Record<string, { alt?: string }>)[src];
+const altText = alt ?? c?.alt ?? '';
+---
+{mod ? (
+  <Image src={mod.default} alt={altText} widths={hd} sizes={hdSizes} format="webp" quality={84}
+    loading={priority ? 'eager' : loading} fetchpriority={priority ? 'high' : 'auto'} decoding="async" class={cls} style={style} />
+) : (
+  <div class:list={['photo-missing', cls]} role="img" aria-label={altText} style={style}></div>
+)}
+<style>
+  .photo-missing { width: 100%; height: 100%; min-height: 12.5rem; background: linear-gradient(160deg, #d8c2a3, #b79c7a); }
+</style>

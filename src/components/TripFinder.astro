@@ -1,0 +1,147 @@
+---
+import TourCard from './TourCard.astro';
+import { tours, STYLE_LABELS, INTEREST_LABELS } from '../data/tours';
+import { regions } from '../data/regions';
+import { destinations, destinationBySlug } from '../data/destinations';
+
+interface Props { limit?: number; full?: boolean }
+const { limit = 0, full = false } = Astro.props;
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const meta = (t: (typeof tours)[number]) => {
+  const dests = [...new Set(t.route.map((s) => s.d).filter(Boolean))] as string[];
+  const regs = [...new Set(dests.map((d) => destinationBySlug[d]?.region))];
+  return { dests: dests.join(' '), regions: regs.join(' ') };
+};
+---
+<div class:list={['finder', { full }]} data-finder data-limit={limit} data-full={full ? '1' : ''}>
+  <form class="filters" aria-label="Filter journeys" data-finder-form>
+    <div class="row">
+      <div class="field"><label for="f-where">Where</label>
+        <select id="f-where" name="where">
+          <option value="">Anywhere in India</option>
+          <optgroup label="Regions">{regions.map((r) => <option value={`r:${r.slug}`}>{r.name}</option>)}</optgroup>
+          <optgroup label="Places">{[...destinations].sort((a, b) => a.name.localeCompare(b.name)).map((d) => <option value={`d:${d.slug}`}>{d.name}</option>)}</optgroup>
+        </select>
+      </div>
+      <div class="field"><label for="f-month">When</label>
+        <select id="f-month" name="month"><option value="">Any month</option>{MONTHS.map((m, i) => <option value={i + 1}>{m}</option>)}</select>
+      </div>
+      <div class="field"><label for="f-days">How long</label>
+        <select id="f-days" name="days"><option value="">Any length</option><option value="0-8">Up to 8 days</option><option value="9-12">9–12 days</option><option value="13-16">13–16 days</option><option value="17-60">17 days or more</option></select>
+      </div>
+      <div class="field"><label for="f-style">Travel style</label>
+        <select id="f-style" name="style"><option value="">Any style</option>{Object.entries(STYLE_LABELS).map(([k, v]) => <option value={k}>{v}</option>)}</select>
+      </div>
+      {full && (
+        <>
+          <div class="field"><label for="f-budget">Hotel style</label>
+            <select id="f-budget" name="budget"><option value="">Any hotels</option><option value="comfort">Heritage and 4★</option><option value="premium">Boutique and 5★</option><option value="luxury">Palaces and finest 5★</option></select>
+          </div>
+          <div class="field"><label for="f-pax">Travellers</label>
+            <select id="f-pax" name="pax"><option value="2">2 adults</option><option value="1">1 adult</option><option value="3">3 travellers</option><option value="4">4 travellers</option><option value="6">5–6 travellers</option><option value="8">7 or more</option></select>
+          </div>
+        </>
+      )}
+    </div>
+    <fieldset class="interests">
+      <legend class="small">Interests</legend>
+      {Object.entries(INTEREST_LABELS).map(([k, v]) => <button type="button" class="chip" aria-pressed="false" data-interest={k}>{v}</button>)}
+    </fieldset>
+  </form>
+
+  <div class="status">
+    <p role="status" aria-live="polite" data-finder-count><strong>{tours.length}</strong> journeys</p>
+    <button type="button" class="link-line small" data-finder-reset>Clear filters</button>
+  </div>
+
+  <div class="results" data-finder-results>
+    {tours.map((t) => {
+      const m = meta(t);
+      return (
+        <div class="res" data-dests={m.dests} data-regions={m.regions} data-months={t.months.join(' ')} data-days={t.days}
+          data-budget={t.budget} data-interests={t.interests.join(' ')} data-styles={t.styles.join(' ')}>
+          <TourCard tour={t} />
+        </div>
+      );
+    })}
+  </div>
+  <div class="empty" data-finder-empty hidden>
+    <h3>No journey matches every choice yet.</h3>
+    <p class="muted">Remove a filter, or tell us what you have in mind and a specialist will design it for you.</p>
+    <a href="/plan-your-trip/" class="btn" data-finder-plan>Design this journey with us</a>
+  </div>
+  {limit > 0 && <div class="more"><a href="/trip-finder/" class="btn btn-ghost" data-finder-more>See all matching journeys</a></div>}
+</div>
+
+<style>
+  .filters { display: grid; gap: 1.4rem; padding: clamp(1.2rem, 2.5vw, 2rem); background: #fbf9f5; border: 1px solid var(--line); border-radius: 1.125rem; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.625rem, 1fr)); gap: 1rem; }
+  .interests { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .interests legend { margin-bottom: .6rem; font-weight: 600; }
+  .status { display: flex; justify-content: space-between; align-items: baseline; margin: 2rem 0 1.5rem; }
+  .status p { margin: 0; font-family: var(--serif); font-size: var(--step-2); }
+  .status strong { font-weight: 400; }
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: 3rem 2rem; }
+  .res[hidden] { display: none; }
+  .empty { padding: 3rem 0; max-width: 40rem; }
+  .empty h3 { margin-bottom: 0.6rem; }
+  .more { margin-top: 3rem; }
+  button.link-line { background-color: transparent; border: 0; cursor: pointer; padding-inline: 0; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-finder-form]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.res')];
+    const count = root.querySelector<HTMLElement>('[data-finder-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-finder-empty]')!;
+    const more = root.querySelector<HTMLAnchorElement>('[data-finder-more]');
+    const plan = root.querySelector<HTMLAnchorElement>('[data-finder-plan]')!;
+    const limit = Number(root.dataset.limit || 0);
+    const full = !!root.dataset.full;
+    const chips = [...root.querySelectorAll<HTMLButtonElement>('[data-interest]')];
+
+    const state = () => {
+      const fd = new FormData(form);
+      return {
+        where: String(fd.get('where') || ''), month: String(fd.get('month') || ''), days: String(fd.get('days') || ''),
+        style: String(fd.get('style') || ''), budget: String(fd.get('budget') || ''), pax: String(fd.get('pax') || ''),
+        interests: chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.interest!),
+      };
+    };
+    const apply = () => {
+      const s = state();
+      let n = 0;
+      items.forEach((el) => {
+        const d = el.dataset;
+        let ok = true;
+        if (s.where.startsWith('r:')) ok &&= d.regions!.split(' ').includes(s.where.slice(2));
+        if (s.where.startsWith('d:')) ok &&= d.dests!.split(' ').includes(s.where.slice(2));
+        if (s.month) ok &&= d.months!.split(' ').includes(s.month);
+        if (s.days) { const [a, b] = s.days.split('-').map(Number); ok &&= +d.days! >= a && +d.days! <= b; }
+        if (s.style) ok &&= d.styles!.split(' ').includes(s.style);
+        if (s.budget) ok &&= d.budget === s.budget;
+        if (s.interests.length) ok &&= s.interests.some((i) => d.interests!.split(' ').includes(i));
+        if (ok) n++;
+        el.hidden = !ok || (limit > 0 && n > limit);
+      });
+      count.innerHTML = `<strong>${n}</strong> ${n === 1 ? 'journey matches' : 'journeys match'}`;
+      empty.hidden = n > 0;
+      const qs = new URLSearchParams();
+      Object.entries(s).forEach(([k, v]) => { if (Array.isArray(v) ? v.length : v) qs.set(k, Array.isArray(v) ? v.join(',') : v); });
+      if (more) more.href = `/trip-finder/?${qs}`;
+      plan.href = `/plan-your-trip/?${qs}`;
+      if (full) history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
+      (window as any).__gsap?.ScrollTrigger.refresh();
+    };
+    // Restore from URL
+    const p = new URLSearchParams(location.search);
+    ['where', 'month', 'days', 'style', 'budget', 'pax'].forEach((k) => { const el = form.elements.namedItem(k) as HTMLSelectElement | null; if (el && p.get(k)) el.value = p.get(k)!; });
+    (p.get('interests') || '').split(',').forEach((i) => chips.find((c) => c.dataset.interest === i)?.setAttribute('aria-pressed', 'true'));
+
+    form.addEventListener('change', apply);
+    chips.forEach((c) => c.addEventListener('click', () => { c.setAttribute('aria-pressed', String(c.getAttribute('aria-pressed') !== 'true')); apply(); }));
+    root.querySelector('[data-finder-reset]')!.addEventListener('click', () => { form.reset(); chips.forEach((c) => c.setAttribute('aria-pressed', 'false')); apply(); });
+    apply();
+  });
+</script>

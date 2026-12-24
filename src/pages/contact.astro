@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../config/site';
+const crumbs = [{ name: 'Contact', href: '/contact/' }];
+---
+<Base title="Contact Our India Travel Specialists" description="Talk to an India-based travel specialist by email, phone or WhatsApp about a private, tailor-made India tour." crumbs={crumbs}>
+  <PageHero variant="plain" title="Talk to a specialist" lede="Ask a question, share an idea or start planning. We reply within one working day." crumbs={crumbs} />
+  <section class="section-tight">
+    <div class="wrap two">
+      <div class="ways">
+        <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><span class="small muted">WhatsApp</span><strong>Message us</strong></a>
+        <a href={`mailto:${SITE.email}`}><span class="small muted">Email</span><strong>{SITE.email}</strong></a>
+        <a href={`tel:${SITE.phone.replace(/\s/g, '')}`}><span class="small muted">Phone</span><strong>{SITE.phone}</strong></a>
+        <div><span class="small muted">Office</span><strong>{SITE.address}</strong><span class="small muted">{SITE.hours}. India Standard Time is GMT+5:30.</span></div>
+        <p class="sample-note">Contact details are placeholders until confirmed.</p>
+      </div>
+      <form class="cform" novalidate data-contact>
+        <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required /><span class="error" aria-live="polite"></span></div>
+        <div class="field"><label for="c-email">Email address</label><input id="c-email" name="email" type="email" autocomplete="email" required /><span class="error" aria-live="polite"></span></div>
+        <div class="field"><label for="c-msg">How can we help?</label><textarea id="c-msg" name="message" required></textarea><span class="error" aria-live="polite"></span></div>
+        <button class="btn" type="submit">Send message</button>
+        <p class="small muted">Prototype: nothing is sent. For a full trip request, use the <a href="/plan-your-trip/">trip planner</a>.</p>
+        <p class="ok" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; padding-bottom: 6rem; }
+  .ways { display: grid; gap: 0; align-content: start; border-top: 1px solid var(--line); }
+  .ways > a, .ways > div { display: grid; gap: .3rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .ways strong { font-family: var(--serif); font-weight: 400; font-size: var(--step-2); }
+  .ways .sample-note { margin-top: 1rem; justify-self: start; }
+  .cform { display: grid; gap: 1rem; align-content: start; }
+  .cform .btn { justify-self: start; }
+  .ok { font-family: var(--serif); font-size: 1.3rem; color: var(--forest); }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; gap: 3rem; } }
+</style>
+<script>
+  const f = document.querySelector<HTMLFormElement>('[data-contact]')!;
+  f.addEventListener('submit', (e) => {
+    e.preventDefault(); let first: HTMLElement | null = null;
+    f.querySelectorAll<HTMLInputElement>('[required]').forEach((i) => {
+      const ok = i.checkValidity() && i.value.trim() !== '';
+      i.setAttribute('aria-invalid', String(!ok));
+      i.parentElement!.querySelector('.error')!.textContent = ok ? '' : i.type === 'email' ? 'Enter an email address like name@example.com.' : 'This field is needed.';
+      if (!ok && !first) first = i;
+    });
+    if (first) { (first as HTMLElement).focus(); return; }
+    f.querySelector('.ok')!.textContent = 'Message received. (Prototype — nothing was sent.)'; f.reset();
+  });
+</script>

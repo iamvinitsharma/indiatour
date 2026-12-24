@@ -1,0 +1,40 @@
+---
+const SIGNATURE = ['golden-triangle', 'luxury-rajasthan-palaces', 'grand-india-discovery'];
+import Photo from './Photo.astro';
+import { routeLabel, STYLE_LABELS, type Tour } from '../data/tours';
+interface Props { tour: Tour; size?: 'normal' | 'large'; sizes?: string }
+const { tour, size = 'normal', sizes = '(max-width: 700px) 92vw, 33vw' } = Astro.props;
+const route = routeLabel(tour);
+---
+<article class:list={['tour-card', size]} data-tour={tour.slug}>
+  <a href={`/tours/${tour.slug}/`} class="img frame img-zoom" tabindex="-1" aria-hidden="true">
+    <Photo src={tour.image} sizes={sizes} widths={[480, 800, 1200]} />
+    {SIGNATURE.includes(tour.slug) && <span class="badge">Signature journey</span>}
+  </a>
+  <div class="body">
+    <p class="where small"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 15s5-4.6 5-8.5A5 5 0 0 0 3 6.5C3 10.4 8 15 8 15Z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/></svg>{route.slice(0, 4).join(', ')}{route.length > 4 && ` +${route.length - 4} more`}</p>
+    <h3><a href={`/tours/${tour.slug}/`}>{tour.name}</a></h3>
+    <p class="meta small">{tour.days - 1} nights · {STYLE_LABELS[tour.styles[0]]}</p>
+    <div class="actions">
+      <a href={`/tours/${tour.slug}/`} class="btn btn-ghost more">More info</a>
+      <a href={`/plan-your-trip/?tour=${tour.slug}`} class="link-line small">Enquire</a>
+    </div>
+  </div>
+</article>
+<style>
+  .tour-card { display: grid; gap: 1.2rem; align-content: start; text-align: center; }
+  .img { display: block; aspect-ratio: 4 / 4.6; position: relative; }
+  .large .img { aspect-ratio: 16 / 11; }
+  .badge { position: absolute; left: 1rem; top: 1rem; }
+  .where { display: inline-flex; gap: .4rem; align-items: center; justify-content: center; margin: 0; color: var(--ink-soft); }
+  .where svg { width: .875rem; height: .875rem; flex: none; }
+  h3 { font-size: var(--step-2); margin: .1rem 0 .3rem; color: var(--ink); }
+  .large h3 { font-size: var(--step-3); }
+  h3 a { text-decoration: none; }
+  h3 a:hover { font-style: italic; }
+  .meta { color: var(--muted); margin: 0 0 1rem; }
+  .actions { display: flex; gap: 1.4rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .more { padding: .6em 1.4em; font-size: .88rem; color: var(--ink); border-color: var(--line); }
+  :global(.on-dark) .tour-card h3, :global(.on-dark) .more, :global(.on-dark) .tour-card .link-line { color: var(--limewash); }
+  :global(.on-dark) .where { color: rgba(244,243,239,.7); }
+</style>

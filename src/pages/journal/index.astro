@@ -1,0 +1,62 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { articles } from '../../data/articles';
+const cats = [...new Set(articles.map((a) => a.category))];
+const crumbs = [{ name: 'Travel journal', href: '/journal/' }];
+const [lead, ...rest] = articles;
+---
+<Base title="India Travel Journal: Guides & Inspiration" description="Practical India travel guides for international visitors: when to go, visas, what to pack, the Golden Triangle, Rajasthan, Kerala, wildlife and food." crumbs={crumbs}>
+  <PageHero variant="plain" title="The India travel journal" lede="Honest, practical guides for planning a journey through India, written by people who live here." crumbs={crumbs}>
+    <div class="cats" role="group" aria-label="Filter by topic" data-cats>
+      <button type="button" class="chip" aria-pressed="true" data-cat="">All</button>
+      {cats.map((c) => <button type="button" class="chip" aria-pressed="false" data-cat={c}>{c}</button>)}
+    </div>
+  </PageHero>
+  <section class="section-tight">
+    <div class="wrap">
+      <article class="lead" data-cat-item={lead.category}>
+        <a href={`/journal/${lead.slug}/`} class="frame img-zoom"><Photo src={lead.image} widths={[800, 1400]} sizes="(max-width: 900px) 92vw, 60vw" priority /></a>
+        <div><p class="small muted">{lead.category}, {lead.minutes}-minute read</p><h2><a href={`/journal/${lead.slug}/`}>{lead.title}</a></h2><p class="lede">{lead.description}</p><a href={`/journal/${lead.slug}/`} class="link-line">Read the guide</a></div>
+      </article>
+      <div class="grid">
+        {rest.map((a, i) => (
+          <article class:list={['card', { off: i % 3 === 1 }]} data-cat-item={a.category}>
+            <a href={`/journal/${a.slug}/`}>
+              <div class="frame img-zoom"><Photo src={a.image} widths={[480, 800]} sizes="(max-width: 700px) 92vw, 30vw" /></div>
+              <p class="small muted">{a.category}, {a.minutes}-minute read</p>
+              <h3>{a.title}</h3>
+              <p class="small muted">{a.description}</p>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .cats { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.5rem; }
+  .lead { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: end; margin-bottom: 5rem; }
+  .lead .frame { aspect-ratio: 16 / 11; display: block; }
+  .lead h2 { font-size: var(--step-4); margin: .6rem 0 1rem; } .lead h2 a { text-decoration: none; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem 2rem; padding-bottom: 4rem; }
+  .card a { text-decoration: none; display: grid; gap: .6rem; }
+  .card .frame { aspect-ratio: 4 / 3; margin-bottom: .4rem; }
+  .card.off { margin-top: 4rem; }
+  .card h3 { font-size: var(--step-2); }
+  .card p { margin: 0; }
+  .card a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; }
+  [hidden] { display: none !important; }
+  @media (max-width: 900px) { .lead { grid-template-columns: 1fr; } .grid { grid-template-columns: 1fr 1fr; } .card.off { margin-top: 0; } }
+  @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+</style>
+<script>
+  const btns = document.querySelectorAll<HTMLButtonElement>('[data-cat]');
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('[data-cat-item]').forEach((a) => (a.hidden = !!b.dataset.cat && a.dataset.catItem !== b.dataset.cat));
+  }));
+</script>

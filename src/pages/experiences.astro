@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { experiences } from '../data/content';
+import { destinationBySlug } from '../data/destinations';
+import { tourBySlug } from '../data/tours';
+const crumbs = [{ name: 'Experiences', href: '/experiences/' }];
+---
+<Base title="India Travel Experiences Beyond Sightseeing" description="Palace stays, tiger safaris, Himalayan treks, desert camps, Kerala houseboats, cooking classes, yoga, festivals and more — authentic experiences across India." crumbs={crumbs}>
+  <PageHero title="Experiences beyond sightseeing" lede="The moments travellers remember most are rarely on a monument list. These are the experiences we build journeys around." image="experiences/desert-camping" crumbs={crumbs} />
+  <div class="list">
+    {experiences.map((e, i) => (
+      <section id={e.slug} class:list={['xp', { flip: i % 2 === 1 }]} aria-labelledby={`x-${e.slug}`}>
+        <div class="wrap xp-grid">
+          <div class="frame ph" data-mask data-parallax="8"><Photo src={e.image} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 55vw" /></div>
+          <div class="txt" data-reveal>
+            <h2 id={`x-${e.slug}`}>{e.name}</h2>
+            <p class="lede">{e.line}</p>
+            <p class="small"><strong>Where:</strong> {e.where.map((w, k) => <>{k > 0 && ', '}<a href={`/destinations/${w}/`}>{destinationBySlug[w]?.name}</a></>)}</p>
+            <p class="small"><strong>Journeys:</strong> {e.tours.map((t, k) => <>{k > 0 && ', '}<a href={`/tours/${t}/`}>{tourBySlug[t]?.name}</a></>)}</p>
+            <a href={`/plan-your-trip/`} class="link-line small">Add this to my journey</a>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+  <FinalCta />
+</Base>
+<style>
+  .xp { padding-block: clamp(2.5rem, 5vw, 5rem); }
+  .xp-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .flip .ph { order: 2; }
+  .ph { aspect-ratio: 16 / 11; }
+  .txt h2 { font-size: var(--step-4); margin-bottom: 1rem; }
+  @media (max-width: 900px) { .xp-grid { grid-template-columns: 1fr; } .flip .ph { order: 0; } }
+</style>

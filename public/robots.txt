@@ -1,0 +1,7 @@
+# PROTOTYPE — blocks all crawlers until launch approval.
+# At launch replace with:
+#   User-agent: *
+#   Allow: /
+#   Sitemap: https://www.your-domain.com/sitemap-index.xml
+User-agent: *
+Disallow: /

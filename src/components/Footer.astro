@@ -1,0 +1,81 @@
+---
+import { SITE } from '../config/site';
+import { tours } from '../data/tours';
+import { experiences } from '../data/content';
+const popularDest = [['jaipur', 'Jaipur'], ['agra', 'Agra'], ['udaipur', 'Udaipur'], ['varanasi', 'Varanasi'], ['kerala', 'Kerala'], ['ladakh', 'Ladakh'], ['goa', 'Goa'], ['ranthambore', 'Ranthambore']];
+const popularTours = tours.filter((t) => t.featured).slice(0, 6);
+const year = new Date().getFullYear();
+const hideBar = Astro.url.pathname.startsWith('/plan-your-trip');
+---
+<footer class="site-footer on-dark">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <p class="foot-word">{SITE.name}</p>
+        <p class="muted">Private, tailor-made journeys through India, planned by specialists who live here. Brand text placeholder until the final identity is approved.</p>
+        <form class="news" data-newsletter novalidate>
+          <label for="nl-email">Travel notes, about once a month</label>
+          <div class="news-row">
+            <input id="nl-email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+            <button class="btn btn-gold" type="submit">Subscribe</button>
+          </div>
+          <p class="small news-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="cols">
+        <div><h2 class="h">Destinations</h2><ul role="list">{popularDest.map(([s, n]) => <li><a href={`/destinations/${s}/`}>{n}</a></li>)}<li><a href="/destinations/">All destinations</a></li></ul></div>
+        <div><h2 class="h">Journeys</h2><ul role="list">{popularTours.map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a></li>)}<li><a href="/tours/">All tours</a></li></ul></div>
+        <div><h2 class="h">Experiences</h2><ul role="list">{experiences.slice(0, 6).map((e) => <li><a href={`/experiences/#${e.slug}`}>{e.name}</a></li>)}<li><a href="/accommodation/">Places to stay</a></li></ul></div>
+        <div><h2 class="h">Plan</h2><ul role="list"><li><a href="/best-time-to-visit-india/">Best time to visit</a></li><li><a href="/trip-finder/">Trip finder</a></li><li><a href="/journal/">Travel journal</a></li><li><a href="/journal/india-visa-guide/">Visa guide</a></li><li><a href="/faqs/">FAQs</a></li><li><a href="/why-travel-with-us/">Why travel with us</a></li></ul></div>
+        <div class="contact"><h2 class="h">Talk to us</h2>
+          <ul role="list">
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li><a href={`tel:${SITE.phone.replace(/\s/g, '')}`}>{SITE.phone}</a></li>
+            <li><a href={`https://wa.me/${SITE.whatsapp}`} rel="noopener" target="_blank">WhatsApp us</a></li>
+            <li class="muted small">{SITE.hours}</li>
+          </ul>
+          <ul class="social" role="list" aria-label="Social media">
+            <li><a href={SITE.social.instagram}>Instagram</a></li><li><a href={SITE.social.facebook}>Facebook</a></li><li><a href={SITE.social.youtube}>YouTube</a></li><li><a href={SITE.social.pinterest}>Pinterest</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="giant" aria-hidden="true">{SITE.name}</div>
+    <div class="legal small">
+      <p>© {year} {SITE.name} (placeholder). Design prototype — not a live booking service. Licensing and financial-protection details to be added once confirmed.</p>
+      <ul role="list"><li><a href="/privacy-policy/">Privacy policy</a></li><li><a href="/terms/">Terms and conditions</a></li><li><a href="/booking-conditions/">Booking and cancellation</a></li><li><a href="/sitemap/">Sitemap</a></li><li><a href="/credits/">Image credits</a></li></ul>
+    </div>
+  </div>
+</footer>
+{!hideBar && <a class="plan-bar" href="/plan-your-trip/" data-plan-bar>Plan your trip <span class="arr" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></span></a>}
+<a class:list={["wa-float", { solo: hideBar }]} href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener" aria-label="Chat with a travel specialist on WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s1 2.6 1.1 2.7c.1.2 1.9 2.9 4.6 4.1 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2Z"/></svg>
+</a>
+<style>
+  .site-footer { padding-top: clamp(4rem, 8vw, 7rem); overflow: hidden; }
+  .top { display: grid; grid-template-columns: minmax(16.25rem, 1fr) 2.4fr; gap: clamp(2rem, 5vw, 5rem); }
+  .foot-word { font-family: var(--serif); font-size: 2.2rem; margin: 0 0 0.8rem; }
+  .brand > .muted { max-width: 32ch; }
+  .news { margin-top: 2rem; display: grid; gap: 0.6rem; }
+  .news label { font-size: 0.9rem; }
+  .news-row { display: flex; gap: 0.5rem; }
+  .news input { flex: 1; min-width: 0; background: transparent; border: 1px solid var(--line-light); border-radius: 999px; padding: 0.8rem 1.1rem; color: var(--limewash); }
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.375rem, 1fr)); gap: 2rem; }
+  .h { font-family: var(--sans); font-size: 0.85rem; font-weight: 600; color: var(--marigold); margin-bottom: 1rem; letter-spacing: 0.01em; }
+  .cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
+  .cols a { text-decoration: none; opacity: 0.82; font-size: 0.95rem; }
+  .cols a:hover { opacity: 1; text-decoration: underline; }
+  .social { margin-top: 1.4rem !important; }
+  .giant { font-family: var(--serif); font-weight: 300; font-size: clamp(5rem, 22vw, 22rem); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(242, 238, 231, 0.18); margin: clamp(3rem, 6vw, 6rem) 0 -0.12em; white-space: nowrap; user-select: none; }
+  .legal { position: relative; border-top: 1px solid var(--line-light); padding-block: 1.6rem 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; background: var(--indigo); }
+  .legal p { margin: 0; opacity: 0.65; max-width: 60ch; }
+  .legal ul { list-style: none; display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 0; padding: 0; }
+  .legal a { text-decoration: none; opacity: 0.8; }
+  .wa-float.solo { bottom: 1.2rem; }
+  @media (min-width: 1024px) { .wa-float, .wa-float.solo { bottom: 1.6rem; right: 1.6rem; } }
+  .wa-float { position: fixed; right: 1.2rem; bottom: calc(3.5rem + 1rem); z-index: 40; width: 3.375rem; height: 3.375rem; border-radius: 50%; display: grid; place-items: center; background: var(--forest); color: var(--limewash); box-shadow: 0 .625rem 1.875rem -10px rgba(0, 0, 0, 0.5); transition: transform 0.4s var(--ease); }
+  .wa-float:hover { transform: scale(1.06); }
+  .wa-float svg { width: 1.625rem; }
+  @media (max-width: 700px) { .wa-float:not(.solo) { bottom: .5rem; right: .625rem; width: 2.5rem; height: 2.5rem; z-index: 45; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.7); box-shadow: none; } .wa-float svg { width: 1.25rem; } }
+  @media (max-width: 860px) { .top { grid-template-columns: 1fr; } }
+</style>

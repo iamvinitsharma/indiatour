@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const crumbs = [{ name: 'Terms and Conditions', href: '/terms/' }];
+---
+<Base title="Terms and Conditions" description="The terms that govern use of this website." crumbs={crumbs}>
+  <PageHero variant="plain" title="Terms and Conditions" lede="The terms that govern use of this website." crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap prose">
+    <p class="sample-note">Placeholder — legal text must be drafted and approved by a qualified adviser before launch.</p>
+    <p>These terms will cover use of the website, intellectual property, accuracy of information, illustrative pricing, links to third-party sites, limitation of liability and governing law.</p>
+    <h2>Contact</h2>
+    <p>Questions about this page can be sent through our <a href="/contact/">contact page</a>.</p>
+  </div></section>
+</Base>
+<style>.section-tight { padding-bottom: 6rem; }</style>

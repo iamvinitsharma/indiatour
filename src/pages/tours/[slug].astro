@@ -1,0 +1,324 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Photo from '../../components/Photo.astro';
+import TourCard from '../../components/TourCard.astro';
+import Faq from '../../components/Faq.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { tours, buildItinerary, routeLabel, STYLE_LABELS, INTEREST_LABELS, BUDGET_LABELS, type Tour } from '../../data/tours';
+import { destinationBySlug } from '../../data/destinations';
+import { regionPaths, MAP_VIEWBOX, project } from '../../data/indiaMap';
+import { SITE } from '../../config/site';
+
+export function getStaticPaths() { return tours.map((t) => ({ params: { slug: t.slug }, props: { t } })); }
+const { t } = Astro.props as { t: Tour };
+const days = buildItinerary(t);
+const route = routeLabel(t);
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const outline = Object.values(regionPaths).join('');
+// Unique stops with coordinates (custom stops without a destination are placed on the Bihar Buddhist circuit)
+const CUSTOM: Record<string, [number, number]> = { 'Bodh Gaya': [84.99, 24.7], 'Rajgir and Nalanda': [85.42, 25.03], 'Kushinagar': [83.89, 26.74] };
+const stops: { name: string; slug?: string; xy: [number, number]; nights: number }[] = [];
+t.route.forEach((s) => {
+  const d = s.d ? destinationBySlug[s.d] : undefined;
+  const name = d?.name ?? s.name ?? '';
+  const ll = d ? [d.lon, d.lat] : CUSTOM[name] ?? [80, 22];
+  const last = stops[stops.length - 1];
+  if (last && last.name === name) { last.nights += s.n; return; }
+  stops.push({ name, slug: d?.slug, xy: project(ll[0], ll[1]), nights: s.n });
+});
+const xs = stops.map((s) => s.xy[0]), ys = stops.map((s) => s.xy[1]);
+const pad = 70;
+const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad, minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+let w = maxX - minX, h = maxY - minY;
+const side = Math.max(w, h * 0.9, 260);
+const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+const vb = `${(cx - side / 2).toFixed(0)} ${(cy - side * 0.55).toFixed(0)} ${side.toFixed(0)} ${(side * 1.1).toFixed(0)}`;
+const linePath = 'M' + stops.map((s) => s.xy.map((n) => n.toFixed(1)).join(',')).join(' L');
+const uniqueDests = [...new Set(t.route.map((s) => s.d).filter(Boolean))] as string[];
+const related = tours.filter((x) => x.slug !== t.slug && (x.collections.some((c) => t.collections.includes(c)) || x.interests.some((i) => t.interests.includes(i)))).slice(0, 3);
+const included = ['Accommodation as per itinerary, with daily breakfast', 'Private air-conditioned vehicle with driver for all road transfers', 'Licensed English-speaking local guides for sightseeing', 'Entrance fees for monuments in the itinerary', 'Airport meet-and-greet and transfers', 'Specialist support on WhatsApp throughout'];
+if (t.interests.includes('wildlife') || t.styles.includes('wildlife')) included.push('Shared or private jeep safaris as listed (subject to permit availability)');
+const excluded = ['International flights', 'Indian visa fees', 'Travel insurance (required)', 'Meals not specified, drinks and tips', 'Camera fees at some monuments', 'Anything not listed as included'];
+const faq = [
+  { q: 'Is this a private tour?', a: 'Yes. You travel with your own driver and local guides on dates that suit you. Small-group departures can be arranged on request.' },
+  { q: 'Can I change the itinerary?', a: `Absolutely. ${t.name} is a starting point — add or remove places, change hotels or adjust the pace.` },
+  { q: 'How much does this journey cost?', a: 'Every journey is tailor-made, so the cost depends on your dates, hotels and group size. Send an enquiry and your specialist will prepare a personal proposal, with no obligation.' },
+  { q: 'When is the best time for this journey?', a: `We recommend ${t.months.map((m) => MONTHS[m - 1]).join(', ')}. Your specialist will advise on weather and festivals for your dates.` },
+];
+const crumbs = [{ name: 'India tours', href: '/tours/' }, { name: t.name, href: `/tours/${t.slug}/` }];
+const schema = [{
+  '@context': 'https://schema.org', '@type': 'TouristTrip', name: t.name, description: t.intro,
+  touristType: t.styles.map((s) => STYLE_LABELS[s]),
+  url: new URL(`/tours/${t.slug}/`, SITE.url).href,
+  provider: { '@id': `${SITE.url}/#agency` },
+  itinerary: { '@type': 'ItemList', numberOfItems: stops.length, itemListElement: stops.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'TouristDestination', name: s.name } })) },
+}, { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title={`${t.name}: ${t.days}-Day Private India Tour`} description={`${t.name} — a ${t.days}-day private tour: ${route.join(', ')}. ${t.intro.split('.')[0]}. Fully customisable.`} overlayHeader schema={schema} crumbs={crumbs}>
+  <PageHero variant="full" image={t.image} title={t.name} crumbs={crumbs} eyebrow={`${t.days} days, private journey`}>
+    <p class="route-line">{route.join(' – ')}</p>
+    <div class="hero-ctas">
+      <a href={`/plan-your-trip/?tour=${t.slug}`} class="btn btn-gold" data-magnetic>Customise this tour</a>
+      <button type="button" class="btn btn-ghost" data-print>Download itinerary</button>
+    </div>
+  </PageHero>
+
+  <div class="wrap body-grid">
+    <div class="main">
+      <section class="sec overview" aria-labelledby="ov">
+        <h2 id="ov" class="sr-only">Overview</h2>
+        <p class="big" data-reveal>{t.intro}</p>
+        <dl class="facts">
+          <div><dt>Duration</dt><dd>{t.days} days, {t.days - 1} nights</dd></div>
+          <div><dt>Destinations</dt><dd>{route.length} {route.length === 1 ? 'place' : 'places'}</dd></div>
+          <div><dt>Travel style</dt><dd>{t.styles.slice(0, 3).map((s) => STYLE_LABELS[s]).join(', ')}</dd></div>
+          <div><dt>Hotels</dt><dd>{BUDGET_LABELS[t.budget]}</dd></div>
+        </dl>
+      </section>
+
+      <section class="sec" aria-labelledby="hl">
+        <h2 id="hl">Highlights</h2>
+        <ul class="hl" role="list">{t.highlights.map((h) => <li data-reveal>{h}</li>)}</ul>
+      </section>
+
+      <section class="sec route-sec" aria-labelledby="rm">
+        <h2 id="rm">Your route</h2>
+        <div class="route-map">
+          <svg viewBox={vb} role="img" aria-label={`Route map: ${route.join(', ')}`}>
+            <path d={outline} class="outline" />
+            <path d={linePath} class="line" data-route-line />
+            {stops.map((s, i) => (
+              <g class="stop" data-stop={i} transform={`translate(${s.xy[0].toFixed(1)} ${s.xy[1].toFixed(1)})`}>
+                <circle r={side / 55} /><text class="n" dy="0.35em" style={`font-size:${(side / 70).toFixed(1)}px`}>{i + 1}</text>
+                <text class="lbl" x={side / 38} dy="0.35em" style={`font-size:${(side / 48).toFixed(1)}px`}>{s.name}</text>
+              </g>
+            ))}
+          </svg>
+          <ol class="stop-list" role="list">
+            {stops.map((s, i) => <li data-stop-li={i}><span class="sn">{i + 1}</span>{s.slug ? <a href={`/destinations/${s.slug}/`}>{s.name}</a> : s.name}<span class="small muted">{s.nights} {s.nights === 1 ? 'night' : 'nights'}</span></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="it">
+        <div class="it-head"><h2 id="it">Day by day</h2><button type="button" class="link-line small" data-expand-all>Expand all days</button></div>
+        <ol class="days" role="list">
+          {days.map((d) => (
+            <li>
+              <details data-anim data-day-stop={stops.findIndex((s) => s.name === d.overnight)}>
+                <summary><span class="dn">Day {d.day}</span><span class="dt">{d.title}</span><i aria-hidden="true"></i></summary>
+                <div class="acc-body"><p>{d.body}</p>{d.overnight && <p class="small muted">Overnight: {d.overnight}</p>}</div>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="sec" aria-labelledby="ph">
+        <h2 id="ph">Along the way</h2>
+        <div class="strip" data-drag>
+          {uniqueDests.map((s) => <a href={`/destinations/${s}/`} class="strip-item"><div class="frame"><Photo src={`destinations/${s}`} widths={[400, 700]} sizes="30vw" /></div><span>{destinationBySlug[s].name}</span></a>)}
+        </div>
+      </section>
+
+      <section class="sec" aria-labelledby="ac">
+        <h2 id="ac">Accommodation options</h2>
+        <p class="muted">This journey is planned with <strong>{BUDGET_LABELS[t.budget]}</strong> stays. Every hotel can be changed to suit you:</p>
+        <div class="tiers">
+          <div><h3>Comfort</h3><p class="small muted">Well-run 4-star and characterful heritage hotels.</p></div>
+          <div><h3>Premium</h3><p class="small muted">Boutique hotels, restored havelis and leading 5-star properties.</p></div>
+          <div><h3>Luxury</h3><p class="small muted">Palace hotels, the finest 5-star resorts and private villas.</p></div>
+        </div>
+        <p class="small muted">Specific hotels are proposed once we know your dates; availability is never assumed.</p>
+      </section>
+
+      <section class="sec inc" aria-labelledby="in">
+        <h2 id="in" class="sr-only">Included and excluded</h2>
+        <div><h3>Typically included</h3><ul role="list" class="yes">{included.map((i) => <li>{i}</li>)}</ul></div>
+        <div><h3>Not included</h3><ul role="list" class="no">{excluded.map((i) => <li>{i}</li>)}</ul></div>
+        <p class="small muted span">Final inclusions are confirmed in your written proposal.</p>
+      </section>
+
+      <section class="sec" aria-labelledby="bt">
+        <h2 id="bt">Best time to travel</h2>
+        <div class="months">{MONTHS.map((m, k) => <span class:list={{ on: t.months.includes(k + 1) }}>{m}</span>)}</div>
+        <p class="small muted">Highlighted months offer the best weather for this route. <a href="/best-time-to-visit-india/">See the full month-by-month guide.</a></p>
+      </section>
+
+      <section class="sec" aria-labelledby="fq">
+        <h2 id="fq">Questions</h2>
+        <Faq items={faq} />
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Enquire about this tour">
+      <div class="panel" data-enquiry>
+        <p class="script">Enquire</p><p class="p-title">{t.name}</p>
+        <p class="small muted">{t.days} days, private and fully tailor-made. Tell us a little and a specialist will design it around you.</p>
+        <form class="mini" novalidate data-mini-form>
+          <div class="field"><label for="m-name">Your name</label><input id="m-name" name="name" autocomplete="name" required /><span class="error" aria-live="polite"></span></div>
+          <div class="field"><label for="m-email">Email</label><input id="m-email" name="email" type="email" autocomplete="email" required /><span class="error" aria-live="polite"></span></div>
+          <div class="field"><label for="m-month">Preferred month</label><input id="m-month" name="month" type="month" /></div>
+          <button class="btn btn-gold" type="submit">Request this journey</button>
+          <p class="small muted">Prototype: nothing is sent.</p>
+        </form>
+        <div class="done" hidden><p class="p-title">Thank you.</p><p class="small">In the live site, a specialist would reply within one working day. (Prototype — no data was sent.)</p></div>
+        <a href={`/plan-your-trip/?tour=${t.slug}`} class="link-line small">Customise this tour in detail</a>
+      </div>
+    </aside>
+  </div>
+
+  <div class="mobile-bar">
+    <span><strong>{t.name}</strong><br /><span class="small">{t.days} days, tailor-made</span></span>
+    <a href={`/plan-your-trip/?tour=${t.slug}`} class="btn btn-gold">Enquire</a>
+  </div>
+
+  <section class="section on-sand related">
+    <div class="wrap">
+      <h2 class="sec-h">You may also like</h2>
+      <div class="rgrid">{related.map((r) => <TourCard tour={r} />)}</div>
+    </div>
+  </section>
+  <FinalCta heading="Make this journey yours." image={t.image} />
+</Base>
+
+<style>
+  .route-line { font-size: var(--step-1); margin-bottom: 2rem; color: rgba(242,238,231,.85); max-width: 50ch; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .body-grid { display: grid; grid-template-columns: minmax(0, 1fr) 21.25rem; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 6vw, 6rem); }
+  .sec { padding-block: 2.5rem; border-bottom: 1px solid var(--line); }
+  .sec:first-child { padding-top: 0; }
+  .sec h2 { font-size: var(--step-3); margin-bottom: 1.6rem; }
+  .big { font-family: var(--serif); font-size: var(--step-3); line-height: 1.3; font-weight: 320; margin-bottom: 2rem; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.625rem, 1fr)); gap: 1.4rem 2rem; margin: 0; }
+  dt { font-size: .82rem; font-weight: 700; margin-bottom: .2rem; } dd { margin: 0; color: var(--ink-soft); }
+  .hl { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .hl li { padding: 1rem 0 1rem 1.6rem; border-top: 1px solid var(--line); position: relative; font-family: var(--serif); font-size: 1.2rem; }
+  .hl li::before { content: ''; position: absolute; left: 0; top: 1.55rem; width: .5rem; height: .5rem; background: var(--marigold); transform: rotate(45deg); }
+  .route-map { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; }
+  .route-map svg { width: 100%; height: auto; background: var(--indigo); border-radius: 0; }
+  .outline { fill: rgba(242,238,231,.06); stroke: rgba(242,238,231,.25); stroke-width: .8; }
+  .line { fill: none; stroke: var(--marigold); stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+  .stop circle { fill: var(--limewash); stroke: var(--marigold); stroke-width: 1.5; transition: fill .3s; }
+  .stop .n { text-anchor: middle; fill: var(--indigo); font-family: var(--sans); font-weight: 700; }
+  .stop .lbl { fill: var(--limewash); font-family: var(--sans); paint-order: stroke; stroke: var(--indigo); stroke-width: .1875rem; }
+  .stop.hot circle { fill: var(--marigold); }
+  .stop-list { list-style: none; padding: 0; margin: 0; }
+  .stop-list li { display: grid; grid-template-columns: 2rem 1fr auto; gap: .6rem; align-items: baseline; padding: .6rem 0; border-bottom: 1px solid var(--line); }
+  .stop-list li.hot { color: var(--forest); font-weight: 600; }
+  .sn { font-family: var(--serif); color: var(--marigold-ink); }
+  .it-head { display: flex; justify-content: space-between; align-items: baseline; }
+  button.link-line { background-color: transparent; border: 0; cursor: pointer; padding-inline: 0; }
+  .days { list-style: none; margin: 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--sandstone); }
+  .days details { border-bottom: 1px solid var(--line); position: relative; }
+  .days details::before { content: ''; position: absolute; left: calc(-1.4rem - .3125rem); top: 1.45rem; width: .5625rem; height: .5625rem; border-radius: 50%; background: var(--limewash); border: 1px solid var(--marigold); }
+  .days details[open]::before { background: var(--marigold); }
+  .days summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 5rem 1fr .875rem; gap: 1rem; align-items: baseline; padding: 1.1rem 0; }
+  .days summary::-webkit-details-marker { display: none; }
+  .dn { font-size: .85rem; color: var(--marigold-ink); font-weight: 700; }
+  .dt { font-family: var(--serif); font-size: 1.2rem; }
+  .days summary i { width: .875rem; height: .875rem; position: relative; }
+  .days summary i::before, .days summary i::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: currentColor; transition: transform .4s var(--ease); }
+  .days summary i::after { transform: rotate(90deg); } .days details[open] summary i::after { transform: none; }
+  .acc-body { overflow: hidden; padding-left: 6rem; }
+  .acc-body p { margin: 0 0 .8rem; max-width: 60ch; color: var(--ink-soft); }
+  .acc-body p:last-child { padding-bottom: .8rem; }
+  .strip { display: flex; gap: 1rem; overflow-x: auto; padding-bottom: 1rem; scrollbar-width: thin; cursor: grab; }
+  .strip-item { flex: 0 0 13.75rem; text-decoration: none; display: grid; gap: .5rem; }
+  .strip-item .frame { aspect-ratio: 3 / 4; }
+  .strip-item span { font-family: var(--serif); font-size: 1.1rem; }
+  .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin: 1.5rem 0; }
+  .tiers div { border-top: 2px solid var(--sandstone); padding-top: 1rem; }
+  .tiers h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+  .inc { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .inc h3 { font-size: 1.3rem; margin-bottom: 1rem; }
+  .inc ul { list-style: none; padding: 0; margin: 0; }
+  .inc li { padding: .5rem 0 .5rem 1.6rem; position: relative; border-bottom: 1px solid var(--line); font-size: .95rem; }
+  .yes li::before { content: '✓'; position: absolute; left: 0; color: var(--forest); font-weight: 700; }
+  .no li::before { content: '–'; position: absolute; left: 0; color: var(--ink-soft); }
+  .span { grid-column: 1 / -1; margin: 0; }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: .25rem; margin-bottom: 1rem; }
+  .months span { text-align: center; padding: .6rem 0; font-size: .8rem; background: var(--limewash-2); color: var(--ink-soft); }
+  .months span.on { background: var(--forest); color: var(--limewash); font-weight: 700; }
+  .side { position: relative; }
+  .panel { position: sticky; top: calc(var(--header-h) + 1.5rem); background: #fbf9f5; border: 1px solid var(--line); border-radius: 1.125rem; padding: 1.8rem; display: grid; gap: 1rem; }
+  .p-title { font-family: var(--serif); font-size: 1.5rem; line-height: 1.15; margin: 0; }
+  .mini { display: grid; gap: .9rem; }
+  .mini .btn { justify-content: center; }
+  .mini p { margin: 0; }
+  .mobile-bar { display: none; }
+  .sec-h { font-size: var(--step-4); margin-bottom: 3rem; }
+  .rgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  @media (max-width: 1000px) {
+    .body-grid { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .mobile-bar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 41; justify-content: space-between; align-items: center; padding: .8rem var(--gutter); background: var(--indigo); color: var(--limewash); }
+    :global(.wa-float) { bottom: 5.5rem !important; }
+    .route-map, .inc, .hl { grid-template-columns: 1fr; }
+    .rgrid { grid-template-columns: 1fr; }
+    .acc-body { padding-left: 0; }
+  }
+  @media (max-width: 600px) { .tiers { grid-template-columns: 1fr; } .days summary { grid-template-columns: 4rem 1fr .875rem; } }
+
+  @media print {
+    :global(.site-header), :global(.site-footer), :global(.wa-float), :global(.final), .side, .mobile-bar, .related, .hero-ctas, .strip, .it-head button { display: none !important; }
+    :global(.ph-full) { min-height: 0 !important; color: #000 !important; background: none !important; }
+    :global(.ph-full .bg), :global(.ph-full::after) { display: none !important; }
+    :global(.ph-full .inner) { padding: 0 !important; }
+    .body-grid { display: block; padding: 0; }
+    .days details .acc-body { height: auto !important; }
+    .route-map svg { max-width: 22.5rem; }
+    .sec { break-inside: avoid; }
+  }
+</style>
+
+<script>
+  // Print / "download" itinerary: open all days, then print (browser can save as PDF)
+  document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => {
+    document.querySelectorAll<HTMLDetailsElement>('.days details').forEach((d) => (d.open = true));
+    window.print();
+  }));
+  const expandBtn = document.querySelector<HTMLButtonElement>('[data-expand-all]');
+  expandBtn?.addEventListener('click', () => {
+    const all = [...document.querySelectorAll<HTMLDetailsElement>('.days details')];
+    const open = all.some((d) => !d.open);
+    all.forEach((d) => (d.open = open));
+    expandBtn.textContent = open ? 'Collapse all days' : 'Expand all days';
+    (window as any).__gsap?.ScrollTrigger.refresh();
+  });
+  // Highlight route stop when a day is hovered/opened
+  const hot = (i: string | undefined) => {
+    document.querySelectorAll('[data-stop]').forEach((s) => s.classList.toggle('hot', (s as HTMLElement).dataset.stop === i));
+    document.querySelectorAll('[data-stop-li]').forEach((s) => s.classList.toggle('hot', (s as HTMLElement).dataset.stopLi === i));
+  };
+  document.querySelectorAll<HTMLElement>('[data-day-stop]').forEach((d) => {
+    d.addEventListener('mouseenter', () => hot(d.dataset.dayStop));
+    d.addEventListener('toggle', () => (d as HTMLDetailsElement).open && hot(d.dataset.dayStop));
+  });
+  document.querySelectorAll<HTMLElement>('[data-stop-li]').forEach((li) => li.addEventListener('mouseenter', () => hot(li.dataset.stopLi)));
+  // Draw the route line on scroll
+  const draw = () => {
+    const g = (window as any).__gsap; const p = document.querySelector<SVGPathElement>('[data-route-line]');
+    if (!g || g.reduce || !p) return;
+    const len = p.getTotalLength();
+    g.gsap.fromTo(p, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: p, start: 'top 70%' } });
+  };
+  (window as any).__gsap ? draw() : window.addEventListener('load', draw, { once: true });
+  // Mini enquiry (simulated)
+  const form = document.querySelector<HTMLFormElement>('[data-mini-form]');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = true;
+    form.querySelectorAll<HTMLInputElement>('input[required]').forEach((i) => {
+      const err = i.parentElement!.querySelector('.error')!;
+      const valid = i.checkValidity() && i.value.trim() !== '';
+      i.setAttribute('aria-invalid', String(!valid));
+      err.textContent = valid ? '' : i.type === 'email' ? 'Enter an email address like name@example.com.' : 'Enter your name.';
+      if (!valid && ok) { i.focus(); ok = false; }
+    });
+    if (!ok) return;
+    form.hidden = true;
+    (form.nextElementSibling as HTMLElement).hidden = false;
+  });
+</script>

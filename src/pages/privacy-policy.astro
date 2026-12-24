@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+const crumbs = [{ name: 'Privacy Policy', href: '/privacy-policy/' }];
+---
+<Base title="Privacy Policy" description="How we collect, use and protect personal information." crumbs={crumbs}>
+  <PageHero variant="plain" title="Privacy Policy" lede="How we collect, use and protect personal information." crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap prose">
+    <p class="sample-note">Placeholder — legal text must be drafted and approved by a qualified adviser before launch.</p>
+    <p>This policy will explain what personal data we collect through enquiries and the newsletter, why we collect it, how long we keep it, who we share it with (for example hotels and guides needed to deliver your trip), international transfers, and your rights under UK GDPR, EU GDPR, Indian law (Digital Personal Data Protection Act, 2023) and other applicable law.</p>
+    <h2>Contact</h2>
+    <p>Questions about this page can be sent through our <a href="/contact/">contact page</a>.</p>
+  </div></section>
+</Base>
+<style>.section-tight { padding-bottom: 6rem; }</style>

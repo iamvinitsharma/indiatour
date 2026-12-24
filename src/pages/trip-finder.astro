@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import TripFinder from '../components/TripFinder.astro';
+import FinalCta from '../components/FinalCta.astro';
+const crumbs = [{ name: 'Trip finder', href: '/trip-finder/' }];
+---
+<Base title="India Trip Finder: Find Your Perfect India Holiday" description="Filter private India tours by destination, travel month, length, budget, interests and travel style to find the right journey for you." crumbs={crumbs}>
+  <PageHero variant="plain" title="Find your perfect India holiday" lede="Choose what matters to you. Results update as you go, and your choices carry over if you ask us to design the journey." crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap"><TripFinder full /></div></section>
+  <FinalCta />
+</Base>

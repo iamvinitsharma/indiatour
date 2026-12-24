@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Faq from '../components/Faq.astro';
+import { services, faqs } from '../data/content';
+const crumbs = [{ name: 'Why travel with us', href: '/why-travel-with-us/' }];
+---
+<Base title="Why Travel With Us: Private India Tours, Planned Locally" description="Personalised itineraries, local expertise, private transport, English-speaking guides, carefully selected hotels and support throughout your India journey." crumbs={crumbs}>
+  <PageHero title="Why travel with us?" lede="Private journeys, planned by people who live in India, for travellers who want to experience it properly." image="destinations/jaipur" crumbs={crumbs} />
+  <section class="section on-forest">
+    <div class="wrap"><ul class="svc" role="list">{services.map((s) => <li data-reveal><h2>{s.title}</h2><p>{s.body}</p></li>)}</ul>
+    <p class="small note">These describe the services we plan to offer. Final service standards, licences and protections will be confirmed before launch.</p></div>
+  </section>
+  <section class="section"><div class="wrap two"><h2 class="h">Questions international travellers ask</h2><Faq items={faqs.slice(0, 6)} /></div></section>
+  <FinalCta />
+</Base>
+<style>
+  .svc { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 4rem; }
+  .svc li { border-top: 1px solid var(--line-light); padding: 2rem 0; }
+  .svc h2 { font-size: var(--step-2); margin-bottom: .6rem; }
+  .svc p { color: rgba(242,238,231,.78); margin: 0; max-width: 44ch; }
+  .note { opacity: .7; margin-top: 2rem; }
+  .two { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; }
+  .h { font-size: var(--step-3); }
+  @media (max-width: 900px) { .svc, .two { grid-template-columns: 1fr; } }
+</style>

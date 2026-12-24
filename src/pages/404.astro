@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found" description="This page could not be found.">
+  <section class="nf wrap">
+    <h1>This road doesn’t lead anywhere — yet.</h1>
+    <p class="lede">The page you were looking for has moved or doesn’t exist. Try one of these instead:</p>
+    <p class="links"><a href="/" class="btn">Go to the homepage</a> <a href="/destinations/" class="link-line">Destinations</a> <a href="/tours/" class="link-line">Tours</a></p>
+  </section>
+</Base>
+<style>.nf { padding-block: calc(var(--header-h) + 6rem) 8rem; } .nf h1 { font-size: var(--step-5); max-width: 14ch; margin-bottom: 1.5rem; } .links { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; margin-top: 2rem; }</style>

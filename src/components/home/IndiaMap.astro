@@ -1,0 +1,156 @@
+---
+import Photo from '../Photo.astro';
+import { regionPaths, MAP_VIEWBOX, project } from '../../data/indiaMap';
+import { regions } from '../../data/regions';
+import { destinations } from '../../data/destinations';
+import { tours } from '../../data/tours';
+
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const toursFor = (slug: string) => tours.filter((t) => t.route.some((s) => s.d === slug)).slice(0, 3);
+const toursForRegion = (r: string) => tours.filter((t) => t.route.some((s) => destinations.find((d) => d.slug === s.d)?.region === r)).slice(0, 3);
+// Show fewer labels so the map stays legible
+const labelled = new Set(['new-delhi', 'agra', 'jaipur', 'udaipur', 'jaisalmer', 'varanasi', 'leh', 'srinagar', 'kochi', 'goa', 'mumbai', 'kolkata', 'darjeeling', 'kaziranga', 'hampi', 'bandhavgarh', 'madurai']);
+---
+<section class="map-sec on-dark section" id="map" aria-labelledby="map-h">
+  <div class="wrap map-grid">
+    <div class="intro">
+      <h2 id="map-h" data-split>Explore India, region by region</h2>
+      <p class="lede">Choose a region or a place on the map to see what it’s like, when to go and the journeys that include it.</p>
+      <div class="chips" role="group" aria-label="Regions">
+        {regions.map((r, i) => <button type="button" class="chip" aria-pressed={i === 0 ? 'true' : 'false'} data-map-region={r.slug}>{r.name}</button>)}
+      </div>
+    </div>
+
+    <div class="map-wrap" data-map>
+      <svg viewBox={MAP_VIEWBOX} class="india" role="img" aria-label="Map of India divided into nine travel regions">
+        <defs>
+          <radialGradient id="glow"><stop offset="0" stop-color="#d69a3c" stop-opacity=".55" /><stop offset="1" stop-color="#d69a3c" stop-opacity="0" /></radialGradient>
+        </defs>
+        {regions.map((r) => (
+          <path d={regionPaths[r.slug]} class="region" data-region={r.slug} fill-rule="evenodd"><title>{r.name}</title></path>
+        ))}
+        {destinations.map((d) => {
+          const [x, y] = project(d.lon, d.lat);
+          return (
+            <g class="pin" data-pin={d.slug} data-pin-region={d.region} transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`} tabindex="0" role="button" aria-label={`${d.name}, ${d.state}`}>
+              <circle r="14" class="hit" />
+              <circle r="7" class="pulse" />
+              <circle r="3.4" class="dot" />
+              {labelled.has(d.slug) && <text x="8" y="4">{d.name}</text>}
+            </g>
+          );
+        })}
+      </svg>
+      <p class="map-note small">Map boundaries are indicative, based on Survey of India-aligned open data.</p>
+    </div>
+
+    <div class="panel" aria-live="polite">
+      {regions.map((r, i) => (
+        <article class="card" data-card={`r:${r.slug}`} hidden={i !== 0}>
+          <div class="frame arch ph"><Photo src={r.hero} widths={[480, 800]} sizes="(max-width: 900px) 90vw, 26vw" /></div>
+          <h3>{r.name}</h3>
+          <p class="small">{r.intro}</p>
+          <p class="small best"><strong>Best time</strong><br />{r.best}</p>
+          <p class="small"><strong>Journeys</strong></p>
+          <ul class="tl" role="list">{toursForRegion(r.slug).map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a> <span>{t.days} days</span></li>)}</ul>
+          <a class="link-line small" href={`/regions/${r.slug}/`}>Discover {r.name}</a>
+        </article>
+      ))}
+      {destinations.map((d) => (
+        <article class="card" data-card={`d:${d.slug}`} hidden>
+          <div class="frame arch ph"><Photo src={`destinations/${d.slug}`} widths={[480, 800]} sizes="(max-width: 900px) 90vw, 26vw" /></div>
+          <h3>{d.name}</h3>
+          <p class="small">{d.intro}</p>
+          <div class="months" aria-label={`Best months: ${d.months.map((m) => MONTHS[m - 1]).join(', ')}`}>
+            {MONTHS.map((m, k) => <span class:list={{ on: d.months.includes(k + 1) }} aria-hidden="true">{m[0]}</span>)}
+          </div>
+          <p class="small best">{d.best}</p>
+          {toursFor(d.slug).length > 0 && <ul class="tl" role="list">{toursFor(d.slug).map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a> <span>{t.days} days</span></li>)}</ul>}
+          <a class="link-line small" href={`/destinations/${d.slug}/`}>About {d.name}</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .map-sec { overflow: hidden; }
+  .map-grid { display: grid; grid-template-columns: 1fr 1.25fr 0.95fr; gap: clamp(1.5rem, 3vw, 3.5rem); align-items: start; }
+  .intro h2 { margin-bottom: 1.4rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .map-wrap { position: relative; }
+  .india { width: 100%; height: auto; overflow: visible; }
+  .region { fill: rgba(242, 238, 231, 0.07); stroke: rgba(242, 238, 231, 0.35); stroke-width: 0.8; cursor: pointer; transition: fill 0.5s var(--ease), stroke 0.5s; }
+  .region:hover { fill: rgba(242, 238, 231, 0.16); }
+  .region.active { fill: rgba(214, 154, 60, 0.28); stroke: var(--marigold); }
+  .pin { cursor: pointer; outline: none; }
+  .pin .hit { fill: transparent; }
+  .pin .dot { fill: var(--limewash); transition: fill .3s, r .3s; }
+  .pin .pulse { fill: none; stroke: var(--marigold); stroke-width: 1; opacity: 0; transform-origin: center; }
+  .pin.in-region .dot { fill: var(--marigold); }
+  .pin.in-region .pulse { animation: pulse 2.6s var(--ease) infinite; }
+  .pin:hover .dot, .pin:focus-visible .dot, .pin.active .dot { fill: #fff; r: 6; }
+  .pin:focus-visible .hit { stroke: var(--marigold); stroke-width: 2; }
+  .pin text { fill: rgba(242, 238, 231, 0.75); font-size: .7812rem; font-family: var(--sans); pointer-events: none; paint-order: stroke; stroke: var(--indigo); stroke-width: .1875rem; }
+  @keyframes pulse { 0% { opacity: .9; transform: scale(.4); } 100% { opacity: 0; transform: scale(2.6); } }
+  .map-note { opacity: .55; margin-top: 1rem; }
+  .panel { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  .card:not([hidden]) { animation: cardIn .6s var(--ease); }
+  @keyframes cardIn { from { opacity: 0; transform: translateY(.875rem); } }
+  .ph { aspect-ratio: 4 / 4.4; margin-bottom: 1.2rem; }
+  .card h3 { font-size: var(--step-3); margin-bottom: .8rem; }
+  .card p { color: rgba(242, 238, 231, .82); }
+  .best strong, .card p strong { color: var(--limewash); font-weight: 600; }
+  .tl { list-style: none; padding: 0; margin: 0 0 1.2rem; display: grid; gap: .35rem; font-size: .92rem; }
+  .tl a { color: var(--limewash); }
+  .tl span { opacity: .6; font-size: .8rem; margin-left: .3rem; }
+  .months { display: grid; grid-template-columns: repeat(12, 1fr); gap: .1875rem; margin: .4rem 0 .8rem; }
+  .months span { text-align: center; font-size: .7rem; padding: .3rem 0; background: rgba(242,238,231,.08); color: rgba(242,238,231,.5); }
+  .months span.on { background: var(--marigold); color: var(--indigo); font-weight: 700; }
+  @media (max-width: 1100px) { .map-grid { grid-template-columns: 1fr 1fr; } .intro { grid-column: 1 / -1; } }
+  @media (max-width: 760px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+    .chip { white-space: nowrap; }
+    .panel { position: static; }
+    .pin text { font-size: 1rem; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('#map');
+  if (root) {
+    const cards = root.querySelectorAll<HTMLElement>('[data-card]');
+    const regionsEl = root.querySelectorAll<SVGPathElement>('[data-region]');
+    const pins = root.querySelectorAll<SVGGElement>('[data-pin]');
+    const chips = root.querySelectorAll<HTMLButtonElement>('[data-map-region]');
+    const show = (key: string) => cards.forEach((c) => (c.hidden = c.dataset.card !== key));
+    const setRegion = (slug: string, showCard = true) => {
+      regionsEl.forEach((r) => r.classList.toggle('active', r.dataset.region === slug));
+      pins.forEach((p) => { p.classList.toggle('in-region', p.dataset.pinRegion === slug); p.classList.remove('active'); });
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.mapRegion === slug)));
+      if (showCard) show(`r:${slug}`);
+    };
+    const setPin = (pin: SVGGElement) => {
+      setRegion(pin.dataset.pinRegion!, false);
+      pin.classList.add('active');
+      show(`d:${pin.dataset.pin}`);
+    };
+    regionsEl.forEach((r) => r.addEventListener('click', () => setRegion(r.dataset.region!)));
+    chips.forEach((c) => c.addEventListener('click', () => setRegion(c.dataset.mapRegion!)));
+    const fine = matchMedia('(pointer: fine)').matches;
+    pins.forEach((p) => {
+      p.addEventListener('click', () => setPin(p));
+      if (fine) p.addEventListener('mouseenter', () => setPin(p));
+      p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setPin(p); } });
+    });
+    setRegion('north');
+    const g = (window as any).__gsap;
+    const intro = () => {
+      const gg = (window as any).__gsap; if (!gg || gg.reduce) return;
+      gg.gsap.from(root.querySelectorAll('.region'), { opacity: 0, scale: 0.96, transformOrigin: '50% 50%', duration: 1.2, stagger: 0.07, ease: 'power3.out', scrollTrigger: { trigger: root.querySelector('.india'), start: 'top 75%' } });
+      gg.gsap.from(root.querySelectorAll('.pin'), { opacity: 0, duration: 0.6, stagger: 0.012, delay: 0.6, scrollTrigger: { trigger: root.querySelector('.india'), start: 'top 75%' } });
+    };
+    g ? intro() : window.addEventListener('load', intro, { once: true });
+  }
+</script>

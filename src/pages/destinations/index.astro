@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import DestCard from '../../components/DestCard.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import { regions } from '../../data/regions';
+import { destinations, destinationsByRegion } from '../../data/destinations';
+const crumbs = [{ name: 'Destinations', href: '/destinations/' }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'India travel destinations', numberOfItems: destinations.length,
+  itemListElement: destinations.map((d, i) => ({ '@type': 'ListItem', position: i + 1, name: d.name, url: `/destinations/${d.slug}/` })) }];
+---
+<Base title="India Destinations: Where to Go in India" description={`Explore ${destinations.length} destinations across nine regions of India — Rajasthan, the Himalaya, Kerala, the Golden Triangle, wildlife parks and the islands — with seasonal advice and private tours.`} crumbs={crumbs} schema={schema}>
+  <PageHero title="Where to go in India" lede={`${destinations.length} destinations across nine regions, from the Himalaya to the Andaman Sea. Start with a region, or explore the interactive map on our homepage.`} image="destinations/udaipur" crumbs={crumbs}>
+    <a href="/#map" class="link-line">Open the interactive map</a>
+  </PageHero>
+  <div class="wrap layout">
+    <nav class="toc" aria-label="Regions">
+      <ul role="list">{regions.map((r) => <li><a href={`#${r.slug}`}>{r.name}</a></li>)}</ul>
+    </nav>
+    <div>
+      {regions.map((r) => (
+        <section id={r.slug} class="reg" aria-labelledby={`h-${r.slug}`}>
+          <div class="reg-head">
+            <h2 id={`h-${r.slug}`}><a href={`/regions/${r.slug}/`}>{r.name}</a></h2>
+            <p class="muted">{r.short}. <a href={`/regions/${r.slug}/`}>Region guide</a></p>
+          </div>
+          <div class="grid">{destinationsByRegion(r.slug).map((d) => <DestCard d={d} ratio="4 / 3" sizes="(max-width: 700px) 90vw, 22vw" />)}</div>
+        </section>
+      ))}
+    </div>
+  </div>
+  <FinalCta />
+</Base>
+<style>
+  .layout { display: grid; grid-template-columns: 12.5rem 1fr; gap: 4rem; padding-bottom: 6rem; }
+  .toc { position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+  .toc ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; border-left: 1px solid var(--line); }
+  .toc a { text-decoration: none; padding-left: 1rem; display: block; color: var(--ink-soft); }
+  .toc a:hover { color: var(--ink); }
+  .reg { padding-block: 3rem; border-top: 1px solid var(--line); }
+  .reg-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2rem; }
+  .reg h2 { font-size: var(--step-3); } .reg h2 a { text-decoration: none; }
+  .reg-head p { margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: 2.5rem 1.5rem; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .toc { display: none; } }
+</style>

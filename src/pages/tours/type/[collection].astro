@@ -1,0 +1,31 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TourCard from '../../../components/TourCard.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import { tours, COLLECTIONS } from '../../../data/tours';
+
+export function getStaticPaths() { return Object.keys(COLLECTIONS).map((c) => ({ params: { collection: c } })); }
+const { collection } = Astro.params as { collection: string };
+const c = COLLECTIONS[collection];
+const list = tours.filter((t) => t.collections.includes(collection) || (collection === 'luxury' && t.budget === 'luxury') || (collection === 'family' && t.styles.includes('family')) || (collection === 'honeymoon' && t.styles.includes('honeymoon')) || (collection === 'wildlife' && t.interests.includes('wildlife')));
+const unique = [...new Map(list.map((t) => [t.slug, t])).values()];
+const crumbs = [{ name: 'India tours', href: '/tours/' }, { name: c.name, href: `/tours/type/${collection}/` }];
+const schema = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.title, itemListElement: unique.map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.name, url: `/tours/${t.slug}/` })) }];
+---
+<Base title={c.title} description={`${c.intro} ${unique.length} private journeys for international travellers, fully tailor-made.`} crumbs={crumbs} schema={schema}>
+  <PageHero title={c.name} lede={c.intro} image={unique[0]?.image} crumbs={crumbs} />
+  <section class="section-tight">
+    <div class="wrap">
+      <p class="count">{unique.length} {unique.length === 1 ? 'journey' : 'journeys'}</p>
+      <div class="grid">{unique.map((t, i) => <div data-reveal data-delay={(i % 3) * 100}><TourCard tour={t} /></div>)}</div>
+      <p class="small muted note">Every journey can be adjusted. <a href="/trip-finder/">Use the trip finder</a> to compare them all, or <a href="/plan-your-trip/">ask us to design one</a>.</p>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .count { font-family: var(--serif); font-size: var(--step-2); margin-bottom: 2rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr)); gap: 3.5rem 2rem; }
+  .note { margin: 4rem 0 2rem; }
+</style>

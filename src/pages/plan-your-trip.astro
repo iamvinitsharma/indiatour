@@ -1,0 +1,445 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { regions } from '../data/regions';
+import { tours } from '../data/tours';
+import { SITE } from '../config/site';
+
+const countries: [string, string][] = [
+  ['United Kingdom', '+44'], ['United States', '+1'], ['Canada', '+1'], ['Australia', '+61'], ['Germany', '+49'], ['France', '+33'],
+  ['Switzerland', '+41'], ['Netherlands', '+31'], ['New Zealand', '+64'], ['Ireland', '+353'], ['Belgium', '+32'], ['Austria', '+43'],
+  ['Italy', '+39'], ['Spain', '+34'], ['Portugal', '+351'], ['Sweden', '+46'], ['Norway', '+47'], ['Denmark', '+45'], ['Finland', '+358'],
+  ['Poland', '+48'], ['Czechia', '+420'], ['Singapore', '+65'], ['Japan', '+81'], ['South Korea', '+82'], ['Hong Kong', '+852'],
+  ['United Arab Emirates', '+971'], ['Israel', '+972'], ['South Africa', '+27'], ['Brazil', '+55'], ['Mexico', '+52'], ['India', '+91'], ['Other', ''],
+];
+const codes = [...new Set(countries.map((c) => c[1]).filter(Boolean))].sort((a, b) => Number(a.slice(1)) - Number(b.slice(1)));
+
+const interests = [
+  { v: 'History and heritage', img: 'destinations/jaipur' },
+  { v: 'Wildlife', img: 'experiences/tiger-safari' },
+  { v: 'Mountains', img: 'experiences/himalayan-trekking' },
+  { v: 'Beaches', img: 'experiences/beaches' },
+  { v: 'Spirituality', img: 'experiences/spiritual' },
+  { v: 'Food', img: 'experiences/cooking' },
+  { v: 'Yoga and wellness', img: 'experiences/yoga-ayurveda' },
+  { v: 'Villages and crafts', img: 'experiences/crafts' },
+];
+const styles = [
+  { v: 'Luxury and palaces', d: 'The finest hotels, private guides, every detail handled.', img: 'experiences/palace-stays' },
+  { v: 'Culture at an easy pace', d: 'Time to linger, with expert guides at the great sights.', img: 'destinations/hampi' },
+  { v: 'Adventure and outdoors', d: 'Treks, safaris and roads less travelled.', img: 'experiences/desert-camping' },
+  { v: 'Slow and restorative', d: 'Backwaters, beaches and wellness retreats.', img: 'experiences/houseboats' },
+];
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const lengths = ['Up to a week', '10 to 14 days', '2 to 3 weeks', 'Longer than 3 weeks', 'Not sure yet'];
+const groups = [
+  { v: 'Couple', d: 'Two of us' }, { v: 'Honeymoon', d: 'A special celebration' }, { v: 'Family', d: 'With children' },
+  { v: 'Friends', d: 'A group of friends' }, { v: 'Solo', d: 'Just me' },
+];
+const stays = [
+  { v: 'Heritage palaces', img: 'stays/heritage-palaces' }, { v: 'Boutique hotels', img: 'stays/boutique-hotels' },
+  { v: 'Luxury hotels', img: 'stays/luxury-hotels' }, { v: 'Jungle lodges', img: 'stays/jungle-lodges' },
+  { v: 'Houseboats', img: 'stays/houseboats' }, { v: 'Homestays', img: 'stays/homestays' },
+];
+// Side photograph for each question
+const visuals = ['destinations/udaipur', 'destinations/varanasi', 'destinations/jaisalmer', 'destinations/kerala', 'destinations/agra', 'stays/heritage-palaces', 'destinations/ladakh'];
+const TOTAL = 7;
+const crumbs = [{ name: 'Plan your trip', href: '/plan-your-trip/' }];
+---
+<Base title="Plan Your Tailor-Made India Trip" description="Answer six quick questions about the India journey you imagine. A travel specialist will design a private, personalised itinerary for you, with no obligation." crumbs={crumbs}>
+  <section class="planner">
+    <div class="visual on-dark">
+      {visuals.map((v, i) => <div class:list={['v-img', { on: i === 0 }]} data-visual={i}><Photo src={v} alt="" sizes="40vw" widths={[800, 1200]} priority={i === 0} /></div>)}
+      <div class="v-txt">
+        <p class="script">Your India, your way</p>
+        <p class="v-q">Every journey we design starts with a conversation.</p>
+        <p class="small">Prefer to talk? <a href={`https://wa.me/${SITE.whatsapp}`}>WhatsApp us</a> or <a href={`mailto:${SITE.email}`}>send an email</a>.</p>
+      </div>
+    </div>
+
+    <div class="form-side">
+      <div class="top">
+        <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="/">Home</a></li><li><span aria-current="page">Plan your trip</span></li></ol></nav>
+        <p class="count small" data-count>Question 1 of {TOTAL}</p>
+      </div>
+      <div class="bar" aria-hidden="true"><i data-bar></i></div>
+
+      <form novalidate data-planner>
+        <p class="sr-only" aria-live="polite" data-step-announce></p>
+        <input type="hidden" name="tour" data-tour />
+
+        <!-- 1 -->
+        <fieldset class="q" data-step="0">
+          <legend class="q-h">Which parts of India are calling you?</legend>
+          <p class="hint">Choose as many as you like. Not sure? Let us surprise you.</p>
+          <p class="tour-note small" data-tour-note hidden></p>
+          <div class="cards cols-3" data-required-group="destinations">
+            {regions.map((r) => (
+              <label class="pcard">
+                <input type="checkbox" name="destinations" value={r.name} data-region={r.slug} />
+                <span class="pimg"><Photo src={r.hero} alt="" widths={[400, 700]} sizes="(max-width: 700px) 45vw, 18vw" /></span>
+                <span class="plabel">{r.name}</span><span class="tick" aria-hidden="true"></span>
+              </label>
+            ))}
+            <label class="pcard surprise">
+              <input type="checkbox" name="destinations" value="Surprise me" data-surprise />
+              <span class="pimg plain"><span class="script">Surprise me</span></span>
+              <span class="plabel">I’d love your ideas</span><span class="tick" aria-hidden="true"></span>
+            </label>
+          </div>
+          <span class="error" data-err aria-live="polite"></span>
+        </fieldset>
+
+        <!-- 2 -->
+        <fieldset class="q" data-step="1" hidden>
+          <legend class="q-h">What would make the trip unforgettable?</legend>
+          <p class="hint">Pick everything that appeals.</p>
+          <div class="cards cols-4" data-required-group="interests">
+            {interests.map((it) => (
+              <label class="pcard">
+                <input type="checkbox" name="interests" value={it.v} />
+                <span class="pimg"><Photo src={it.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 45vw, 14vw" /></span>
+                <span class="plabel">{it.v}</span><span class="tick" aria-hidden="true"></span>
+              </label>
+            ))}
+          </div>
+          <span class="error" data-err aria-live="polite"></span>
+        </fieldset>
+
+        <!-- 3 -->
+        <fieldset class="q" data-step="2" hidden>
+          <legend class="q-h">How do you like to travel?</legend>
+          <p class="hint">Choose the one that sounds most like you.</p>
+          <div class="cards cols-2" data-required-group="style" data-auto>
+            {styles.map((s) => (
+              <label class="pcard wide">
+                <input type="radio" name="style" value={s.v} />
+                <span class="pimg"><Photo src={s.img} alt="" widths={[500, 900]} sizes="(max-width: 700px) 90vw, 24vw" /></span>
+                <span class="plabel">{s.v}<small>{s.d}</small></span><span class="tick" aria-hidden="true"></span>
+              </label>
+            ))}
+          </div>
+          <span class="error" data-err aria-live="polite"></span>
+        </fieldset>
+
+        <!-- 4 -->
+        <fieldset class="q" data-step="3" hidden>
+          <legend class="q-h">When are you thinking of going?</legend>
+          <p class="hint">Choose one or more months. October to March is the classic season, but every month has somewhere wonderful.</p>
+          <div class="pills" data-required-group="months">
+            {months.map((m) => <label class="pill"><input type="checkbox" name="months" value={m} />{m}</label>)}
+            <label class="pill"><input type="checkbox" name="months" value="Flexible" />I’m flexible</label>
+          </div>
+          <span class="error" data-err aria-live="polite"></span>
+          <p class="q-sub">And for how long?</p>
+          <div class="pills" data-required-group="duration">
+            {lengths.map((l, i) => <label class="pill"><input type="radio" name="duration" value={l} checked={i === 1} />{l}</label>)}
+          </div>
+          <div class="field year">
+            <label for="p-year">Year</label>
+            <select id="p-year" name="year" data-year></select>
+          </div>
+        </fieldset>
+
+        <!-- 5 -->
+        <fieldset class="q" data-step="4" hidden>
+          <legend class="q-h">Who is travelling?</legend>
+          <div class="cards cols-5" data-required-group="group">
+            {groups.map((g) => (
+              <label class="tcard">
+                <input type="radio" name="group" value={g.v} />
+                <span class="tname">{g.v}</span><span class="small">{g.d}</span>
+              </label>
+            ))}
+          </div>
+          <span class="error" data-err aria-live="polite"></span>
+          <div class="steppers">
+            <div class="stepper"><span id="l-ad">Adults</span><div role="group" aria-labelledby="l-ad"><button type="button" data-dec aria-label="Fewer adults">−</button><input name="adults" type="number" min="1" max="20" value="2" inputmode="numeric" aria-labelledby="l-ad" /><button type="button" data-inc aria-label="More adults">+</button></div></div>
+            <div class="stepper"><span id="l-ch">Children under 12</span><div role="group" aria-labelledby="l-ch"><button type="button" data-dec aria-label="Fewer children">−</button><input name="children" type="number" min="0" max="10" value="0" inputmode="numeric" aria-labelledby="l-ch" /><button type="button" data-inc aria-label="More children">+</button></div></div>
+          </div>
+        </fieldset>
+
+        <!-- 6 -->
+        <fieldset class="q" data-step="5" hidden>
+          <legend class="q-h">Where would you love to stay?</legend>
+          <p class="hint">Optional. Choose any that appeal, and we will mix them through your route.</p>
+          <div class="cards cols-3">
+            {stays.map((s) => (
+              <label class="pcard">
+                <input type="checkbox" name="accommodation" value={s.v} />
+                <span class="pimg"><Photo src={s.img} alt="" widths={[400, 700]} sizes="(max-width: 700px) 45vw, 18vw" /></span>
+                <span class="plabel">{s.v}</span><span class="tick" aria-hidden="true"></span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <!-- 7 -->
+        <fieldset class="q" data-step="6" hidden>
+          <legend class="q-h">Where should we send your ideas?</legend>
+          <p class="hint">A specialist will reply personally with a first itinerary, free and with no obligation.</p>
+          <div class="grid2">
+            <div class="field"><label for="p-name">Full name</label><input id="p-name" name="name" autocomplete="name" required /><span class="error" aria-live="polite"></span></div>
+            <div class="field"><label for="p-email">Email address</label><input id="p-email" name="email" type="email" autocomplete="email" required /><span class="error" aria-live="polite"></span></div>
+            <div class="field"><label for="p-country">Country of residence</label><select id="p-country" name="country" autocomplete="country-name" required data-country><option value="">Choose your country</option>{countries.map(([c, code]) => <option value={c} data-code={code}>{c}</option>)}</select><span class="error" aria-live="polite"></span></div>
+            <div class="field"><label for="p-phone">Phone (optional)</label>
+              <div class="phone"><select name="dial" aria-label="Country code" data-dial>{codes.map((c) => <option>{c}</option>)}</select><input id="p-phone" name="phone" type="tel" autocomplete="tel-national" placeholder="Phone number" /></div>
+              <label class="check small"><input type="checkbox" name="whatsapp" /> You can contact me on WhatsApp</label>
+            </div>
+          </div>
+          <details class="more">
+            <summary>Add dietary, accessibility or other notes (optional)</summary>
+            <div class="field"><label for="p-diet">Dietary requirements</label><input id="p-diet" name="dietary" placeholder="For example vegetarian, gluten-free, allergies" /></div>
+            <div class="field"><label for="p-access">Accessibility or health needs</label><input id="p-access" name="accessibility" placeholder="For example limited mobility, step-free rooms" /></div>
+            <div class="field"><label for="p-notes">Anything else we should know?</label><textarea id="p-notes" name="notes" placeholder="Special occasions, must-sees, preferred pace…"></textarea></div>
+          </details>
+          <label class="check small consent"><input type="checkbox" name="consent" required data-consent /> I agree that my details will be used to respond to this enquiry, as described in the <a href="/privacy-policy/">privacy policy</a>.</label>
+          <span class="error" data-err-consent aria-live="polite"></span>
+        </fieldset>
+
+        <div class="nav-btns">
+          <button type="button" class="btn btn-ghost" data-back hidden>Back</button>
+          <button type="button" class="btn" data-next>Next question</button>
+          <button type="submit" class="btn btn-gold" data-submit hidden>Send my enquiry</button>
+        </div>
+        <p class="small muted proto">Prototype: submissions are simulated and nothing leaves your browser.</p>
+      </form>
+
+      <div class="confirm" data-confirm hidden tabindex="-1">
+        <p class="script">Thank you</p>
+        <h2>Your India journey is in good hands.</h2>
+        <p class="lede">In the live service, a specialist would read your answers and reply within one working day with first ideas for your route.</p>
+        <dl data-summary></dl>
+        <p class="small muted">Prototype: this is a simulated confirmation. No information was sent or stored.</p>
+        <div class="cta-row"><a href="/tours/" class="btn">Browse journeys</a><a href="/" class="link-line">Back to home</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .planner { display: grid; grid-template-columns: 0.75fr 1.25fr; min-height: 100svh; }
+  .visual { position: sticky; top: 0; height: 100svh; overflow: hidden; background: var(--forest); }
+  .v-img { position: absolute; inset: 0; opacity: 0; transition: opacity 1s var(--ease); }
+  .v-img.on { opacity: 1; }
+  .v-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(44,38,35,.1) 40%, rgba(44,38,35,.85)); }
+  .v-txt { position: absolute; left: 2.5rem; right: 2.5rem; bottom: calc(3.5rem + 2rem); z-index: 2; }
+  .v-txt .script { font-size: 2.4rem; color: var(--limewash); margin: 0 0 .2rem; }
+  .v-q { font-family: var(--serif); font-weight: 300; font-size: var(--step-3); line-height: 1.15; margin-bottom: 1rem; }
+  .v-txt a { color: var(--limewash); text-decoration: underline; }
+  .form-side { padding: calc(var(--header-h) + 2rem) clamp(1.25rem, 5vw, 5rem) 5rem; max-width: 61.25rem; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+  .top .crumbs { margin: 0; }
+  .count { color: var(--muted); margin: 0; }
+  .bar { height: 2px; background: var(--line); margin: 1rem 0 3rem; }
+  .bar i { display: block; height: 100%; width: 14%; background: var(--marigold); transition: width .6s var(--ease); }
+  .q { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .q:not([hidden]) { animation: qIn .55s var(--ease); }
+  @keyframes qIn { from { opacity: 0; transform: translateY(.875rem); } }
+  @media (prefers-reduced-motion: reduce) { .q:not([hidden]) { animation: none; } }
+  .q .script { font-size: 2rem; color: var(--marigold-ink); margin: 0; }
+  .q-h { font-family: var(--serif); font-weight: 300; font-size: var(--step-4); line-height: 1.05; letter-spacing: -.02em; padding: 0; margin: 0 0 .8rem; max-width: 20ch; }
+  .q-sub { font-family: var(--serif); font-size: var(--step-2); font-weight: 300; margin: 2.5rem 0 1rem; }
+  .hint { margin: 0 0 2rem; color: var(--ink-soft); max-width: 56ch; }
+  .tour-note { background: var(--limewash-2); padding: .8rem 1rem; margin: -1rem 0 1.5rem; }
+  .cards { display: grid; gap: 1rem; }
+  .cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .pcard, .tcard { position: relative; cursor: pointer; display: block; }
+  .pcard input, .tcard input, .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pimg { display: block; aspect-ratio: 4 / 3.4; overflow: hidden; background: var(--limewash-2); }
+  .wide .pimg { aspect-ratio: 16 / 9; }
+  .pimg :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease), filter .4s; }
+  .pcard:hover .pimg :global(img) { transform: scale(1.05); }
+  .pimg.plain { display: grid; place-items: center; background: var(--marigold); }
+  .pimg.plain .script { color: #fff; font-size: 2.6rem; }
+  .plabel { display: block; padding: .7rem 0 0; font-size: .95rem; font-weight: 500; color: var(--ink); }
+  .plabel small { display: block; font-weight: 400; color: var(--ink-soft); margin-top: .2rem; font-size: .88rem; }
+  .tick { position: absolute; top: .7rem; right: .7rem; width: 1.75rem; height: 1.75rem; border-radius: 50%; border: 1.5px solid #fff; background: rgba(44,38,35,.25); transition: background .25s, transform .25s; }
+  .pcard:has(input:checked) .tick { background: var(--marigold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='2.2'/%3E%3C/svg%3E") center / 1.125rem no-repeat; border-color: var(--marigold); transform: scale(1.08); }
+  .pcard:has(input:checked) .pimg { outline: 2px solid var(--marigold); outline-offset: .1875rem; }
+  .pcard:has(input:focus-visible) .pimg, .tcard:has(input:focus-visible), .pill:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: .1875rem; }
+  .tcard { border: 1px solid var(--line); padding: 1.4rem 1.1rem; display: grid; gap: .3rem; transition: background .25s, border-color .25s; }
+  .tcard:hover { border-color: var(--ink-soft); }
+  .tname { font-family: var(--serif); font-size: var(--step-1); font-weight: 300; }
+  .tcard:has(input:checked) { background: var(--forest); color: var(--limewash); border-color: var(--forest); }
+  .tcard:has(input:checked) .small { color: rgba(244,243,239,.75); }
+  .pills { display: flex; flex-wrap: wrap; gap: .55rem; }
+  .pill { position: relative; cursor: pointer; padding: .7rem 1.15rem; border: 1px solid var(--line); border-radius: 999px; font-size: .95rem; transition: background .2s, color .2s, border-color .2s; }
+  .pill:hover { border-color: var(--ink-soft); }
+  .pill:has(input:checked) { background: var(--forest); color: var(--limewash); border-color: var(--forest); }
+  .year { margin-top: 1.6rem; max-width: 12.5rem; }
+  .steppers { display: flex; gap: 2.5rem; flex-wrap: wrap; margin-top: 2.2rem; }
+  .stepper { display: grid; gap: .5rem; font-size: .9rem; }
+  .stepper > div { display: flex; border: 1px solid var(--line); width: max-content; }
+  .stepper button { width: 3rem; border: 0; background: transparent; font-size: 1.3rem; cursor: pointer; color: var(--ink); }
+  .stepper button:hover { background: var(--limewash-2); }
+  .stepper input { width: 3.75rem; text-align: center; border: 0; background: transparent; font: inherit; font-size: 1.05rem; -moz-appearance: textfield; }
+  .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem 1.6rem; }
+  .phone { display: flex; gap: .5rem; }
+  .phone select { width: 6.875rem !important; flex: none; }
+  .check { display: flex; gap: .6rem; align-items: flex-start; font-weight: 400 !important; margin-top: .5rem; }
+  .check input { margin-top: .25rem; accent-color: var(--forest); }
+  .more { margin: 1.6rem 0 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1rem 0; }
+  .more summary { cursor: pointer; font-size: .95rem; }
+  .more .field { margin-top: 1rem; }
+  .consent { margin-top: 1.4rem; }
+  .error { display: block; color: #a3341c; font-size: .88rem; min-height: 1.2em; margin-top: .8rem; }
+  .field .error { margin-top: .3rem; }
+  .nav-btns { display: flex; gap: 1rem; margin-top: 2.8rem; }
+  .nav-btns [data-next], .nav-btns [data-submit] { margin-left: auto; }
+  .proto { margin-top: 1rem; }
+  .confirm .script { font-size: 2.6rem; color: var(--marigold-ink); margin: 0; }
+  .confirm h2 { font-size: var(--step-4); margin-bottom: 1rem; }
+  .confirm dl { display: grid; grid-template-columns: max-content 1fr; gap: .7rem 2rem; margin: 2rem 0; padding: 1.6rem; background: var(--limewash-2); }
+  .confirm dt { font-weight: 600; font-size: .88rem; } .confirm dd { margin: 0; color: var(--ink-soft); }
+  .cta-row { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+  @media (max-width: 1100px) { .cols-4 { grid-template-columns: repeat(3, 1fr); } .cols-5 { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 960px) { .planner { grid-template-columns: 1fr; } .visual { display: none; } }
+  @media (max-width: 620px) {
+    .cols-3, .cols-4, .cols-5 { grid-template-columns: repeat(2, 1fr); }
+    .cols-2, .grid2 { grid-template-columns: 1fr; }
+    .q-h { font-size: var(--step-3); }
+  }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-planner]')!;
+  const steps = [...form.querySelectorAll<HTMLFieldSetElement>('[data-step]')];
+  const visuals = [...document.querySelectorAll<HTMLElement>('[data-visual]')];
+  const bar = document.querySelector<HTMLElement>('[data-bar]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const back = form.querySelector<HTMLButtonElement>('[data-back]')!;
+  const next = form.querySelector<HTMLButtonElement>('[data-next]')!;
+  const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+  const announce = form.querySelector<HTMLElement>('[data-step-announce]')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+
+  // Year options: this year and the next two
+  const y = new Date().getFullYear();
+  const yearSel = form.querySelector<HTMLSelectElement>('[data-year]')!;
+  yearSel.innerHTML = [y, y + 1, y + 2].map((v) => `<option>${v}</option>`).join('');
+  // If every chosen month has already passed this year, suggest next year
+  const monthIdx = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const nowM = new Date().getMonth();
+  let yearTouched = false;
+  yearSel.addEventListener('change', () => (yearTouched = true));
+  const fitYear = () => {
+    if (yearTouched) return;
+    const picked = [...form.querySelectorAll<HTMLInputElement>('input[name=months]:checked')].map((i) => monthIdx.indexOf(i.value)).filter((i) => i >= 0);
+    yearSel.value = String(picked.length && picked.every((m) => m <= nowM) ? y + 1 : nowM >= 10 && !picked.length ? y + 1 : y);
+  };
+  form.querySelectorAll('input[name=months]').forEach((i) => i.addEventListener('change', fitYear)); fitYear();
+
+  // "Surprise me" is exclusive of named regions
+  const surprise = form.querySelector<HTMLInputElement>('[data-surprise]')!;
+  const regionBoxes = [...form.querySelectorAll<HTMLInputElement>('input[data-region]')];
+  surprise.addEventListener('change', () => { if (surprise.checked) regionBoxes.forEach((b) => (b.checked = false)); });
+  regionBoxes.forEach((b) => b.addEventListener('change', () => { if (b.checked) surprise.checked = false; }));
+
+  // Single-choice style question advances on its own
+  form.querySelectorAll<HTMLElement>('[data-auto] input').forEach((i) =>
+    i.addEventListener('change', () => window.setTimeout(() => { if (validate(cur)) go(cur + 1); }, reduce ? 0 : 380)));
+
+  // Country → dial code
+  const country = form.querySelector<HTMLSelectElement>('[data-country]')!;
+  const dial = form.querySelector<HTMLSelectElement>('[data-dial]')!;
+  country.addEventListener('change', () => { const code = country.selectedOptions[0]?.dataset.code; if (code) dial.value = code; });
+
+  // Steppers
+  form.querySelectorAll('.stepper').forEach((s) => {
+    const input = s.querySelector('input')!;
+    s.querySelector('[data-dec]')!.addEventListener('click', () => { input.value = String(Math.max(Number(input.min), Number(input.value) - 1)); });
+    s.querySelector('[data-inc]')!.addEventListener('click', () => { input.value = String(Math.min(Number(input.max), Number(input.value) + 1)); });
+  });
+  // Choosing "Family" suggests adding a child
+  form.querySelectorAll<HTMLInputElement>('input[name=group]').forEach((g) => g.addEventListener('change', () => {
+    const ch = form.querySelector<HTMLInputElement>('input[name=children]')!;
+    const ad = form.querySelector<HTMLInputElement>('input[name=adults]')!;
+    if (g.value === 'Family' && ch.value === '0') ch.value = '1';
+    if (g.value === 'Solo') ad.value = '1';
+    if ((g.value === 'Couple' || g.value === 'Honeymoon')) { ad.value = '2'; ch.value = '0'; }
+  }));
+
+  // Prefill from links elsewhere on the site (?tour=slug, ?where=r:region or d:destination)
+  const q = new URLSearchParams(location.search);
+  const tourSlug = q.get('tour');
+  const tourNames: Record<string, string> = JSON.parse(document.querySelector<HTMLElement>('[data-tour-names]')?.textContent || '{}');
+  if (tourSlug && tourNames[tourSlug]) {
+    form.querySelector<HTMLInputElement>('[data-tour]')!.value = tourNames[tourSlug];
+    const note = form.querySelector<HTMLElement>('[data-tour-note]')!;
+    note.textContent = `You’re starting from “${tourNames[tourSlug]}”. Tell us where else you’d like to go, or simply carry on.`;
+    note.hidden = false;
+  }
+  const where = q.get('where') || '';
+  if (where.startsWith('r:')) regionBoxes.forEach((b) => { if (b.dataset.region === where.slice(2)) b.checked = true; });
+
+  const validate = (i: number) => {
+    const s = steps[i]; let first: HTMLElement | null = null;
+    s.querySelectorAll<HTMLElement>('[data-required-group]').forEach((g) => {
+      const name = g.dataset.requiredGroup!;
+      const ok = !!(form.querySelector(`input[name="${name}"]:checked`) || (name === 'destinations' && tourSlug));
+      const err = g.nextElementSibling as HTMLElement | null;
+      if (err?.classList.contains('error')) err.textContent = ok ? '' : 'Choose at least one option to continue.';
+      if (!ok && !first) first = g.querySelector('input');
+    });
+    s.querySelectorAll<HTMLInputElement | HTMLSelectElement>('.field [required]').forEach((el) => {
+      const ok = el.checkValidity() && String(el.value).trim() !== '';
+      const text = ok ? '' : el.type === 'email' ? 'Enter an email address like name@example.com.' : el.tagName === 'SELECT' ? 'Choose your country.' : 'Enter your name so we know who to reply to.';
+      el.setAttribute('aria-invalid', String(!ok));
+      const e = el.closest('.field')?.querySelector('.error'); if (e) e.textContent = text;
+      if (!ok && !first) first = el;
+    });
+    const c = s.querySelector<HTMLInputElement>('[data-consent]');
+    if (c) {
+      s.querySelector('[data-err-consent]')!.textContent = c.checked ? '' : 'Tick the box so we can reply to your enquiry.';
+      if (!c.checked && !first) first = c;
+    }
+    (first as HTMLElement | null)?.focus();
+    return !first;
+  };
+  const go = (i: number) => {
+    cur = i;
+    steps.forEach((s, k) => (s.hidden = k !== i));
+    visuals.forEach((v, k) => v.classList.toggle('on', k === i));
+    bar.style.width = `${((i + 1) / steps.length) * 100}%`;
+    count.textContent = `Question ${i + 1} of ${steps.length}`;
+    back.hidden = i === 0; next.hidden = i === steps.length - 1; submit.hidden = i !== steps.length - 1;
+    next.textContent = i === steps.length - 2 ? 'Last step' : 'Next question';
+    announce.textContent = `Question ${i + 1} of ${steps.length}: ${steps[i].querySelector('legend')?.textContent}`;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    steps[i].querySelector<HTMLElement>('input, select')?.focus({ preventScroll: true });
+  };
+  next.addEventListener('click', () => { if (validate(cur)) go(cur + 1); });
+  back.addEventListener('click', () => go(cur - 1));
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && cur < steps.length - 1 && (e.target as HTMLElement).tagName !== 'TEXTAREA') { e.preventDefault(); next.click(); }
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!validate(cur)) return;
+    const fd = new FormData(form);
+    const plural = (n: number, one: string, many = one + 's') => `${n} ${n === 1 ? one : many}`;
+    const all = (k: string) => fd.getAll(k).join(', ') || 'Not specified';
+    const rows: [string, string][] = [
+      ['Name', String(fd.get('name'))],
+      ...(fd.get('tour') ? [['Starting from', String(fd.get('tour'))] as [string, string]] : []),
+      ['Where', all('destinations')], ['Interests', all('interests')], ['Style', all('style')],
+      ['When', `${all('months')} ${fd.get('year')}, ${fd.get('duration')}`],
+      ['Travellers', `${fd.get('group')}: ${plural(Number(fd.get('adults')), 'adult')}, ${plural(Number(fd.get('children')), 'child', 'children')}`],
+      ['Stays', all('accommodation')],
+    ];
+    const dl = document.querySelector('[data-summary]')!;
+    dl.innerHTML = '';
+    rows.forEach(([k, v]) => { const dt = document.createElement('dt'); dt.textContent = k; const dd = document.createElement('dd'); dd.textContent = v; dl.append(dt, dd); });
+    form.hidden = true; bar.parentElement!.hidden = true; count.hidden = true;
+    const c = document.querySelector<HTMLElement>('[data-confirm]')!; c.hidden = false; c.focus();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  });
+</script>
+<script is:inline type="application/json" data-tour-names set:html={JSON.stringify(Object.fromEntries(tours.map((t) => [t.slug, t.name])))} />

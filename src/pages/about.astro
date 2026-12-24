@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { SITE } from '../config/site';
+const crumbs = [{ name: 'About us', href: '/about/' }];
+---
+<Base title="About Us: An India-Based Travel Company" description={`${SITE.name} plans private, tailor-made journeys through India for international travellers, from an India-based team of travel specialists.`} crumbs={crumbs}>
+  <PageHero title="We live here. We plan journeys here." lede="We are a new India-based travel company creating private, personalised journeys for travellers from around the world." image="destinations/new-delhi" crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap two">
+      <div class="prose">
+        <h2>Why we started</h2>
+        <p>India rewards travellers who go slowly, with good local company. Too often, visitors see it through packaged itineraries that rush between monuments. We wanted to plan journeys the way we would show friends around: unhurried, personal and honest about what each place is like.</p>
+        <h2>How we plan</h2>
+        <p>Each journey is designed by a specialist who listens first. We choose hotels for character, guides for knowledge and warmth, and routes that make sense on the ground.</p>
+        <h2>Responsible travel</h2>
+        <p>We favour locally owned stays, fair pay for guides and drivers, and experiences that benefit the communities you visit. We do not offer elephant rides.</p>
+        <p class="sample-note">Placeholder: founder story, team profiles, registrations and office address to be added once confirmed.</p>
+      </div>
+      <div class="stack">
+        <div class="frame arch a"><Photo src="destinations/hampi" widths={[600, 900]} sizes="(max-width: 900px) 90vw, 35vw" /></div>
+        <div class="frame b" data-mask><Photo src="experiences/crafts" widths={[400, 700]} sizes="25vw" /></div>
+      </div>
+    </div>
+  </section>
+  <section class="section on-forest">
+    <div class="wrap team">
+      <h2>Our team</h2>
+      <p class="lede">Team profiles will appear here — travel specialists, guides and operations staff with photographs and short biographies.</p>
+      <ul role="list" class="ph-team">{[1, 2, 3, 4].map(() => <li><div class="avatar" aria-hidden="true"></div><p><strong>Team member</strong><br /><span class="small">Role to be confirmed</span></p></li>)}</ul>
+    </div>
+  </section>
+  <FinalCta />
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: start; }
+  .prose h2:first-child { margin-top: 0; }
+  .stack { position: relative; padding-bottom: 6rem; }
+  .a { aspect-ratio: 3 / 4; width: 80%; margin-left: auto; }
+  .b { position: absolute; left: 0; bottom: 0; width: 45%; aspect-ratio: 1; border: .375rem solid var(--limewash); }
+  .team h2 { margin-bottom: 1rem; }
+  .ph-team { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+  .avatar { aspect-ratio: 1; border-radius: 50% 50% 0 0 / 40% 40% 0 0; background: rgba(242,238,231,.12); margin-bottom: 1rem; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } .ph-team { grid-template-columns: 1fr 1fr; } }
+</style>

@@ -1,0 +1,97 @@
+---
+import Photo from './Photo.astro';
+import { months } from '../data/content';
+import { destinationBySlug } from '../data/destinations';
+import { tours } from '../data/tours';
+interface Props { headingLevel?: 'h2' | 'h3' }
+const current = new Date().getMonth() + 1;
+const toursFor = (m: (typeof months)[number]) =>
+  tours.filter((t) => t.months.includes(m.m) && t.route.some((s) => s.d && m.go.includes(s.d))).slice(0, 3);
+---
+<div class="mg" data-months>
+  <div class="tabs" role="tablist" aria-label="Choose a month">
+    {months.map((m) => (
+      <button type="button" role="tab" id={`mt-${m.m}`} aria-controls={`mp-${m.m}`} aria-selected={m.m === current ? 'true' : 'false'} tabindex={m.m === current ? 0 : -1} data-mtab={m.m}>
+        <span class="full">{m.name}</span><span class="abbr" aria-hidden="true">{m.name.slice(0, 3)}</span>
+      </button>
+    ))}
+  </div>
+  {months.map((m) => (
+    <div class="mpanel" role="tabpanel" id={`mp-${m.m}`} aria-labelledby={`mt-${m.m}`} hidden={m.m !== current} tabindex="0">
+      <div class="lead">
+        <h3>{m.name}</h3>
+        <p class="lede">{m.summary}</p>
+        <h4 class="small-h">Festivals and seasons</h4>
+        <ul class="events" role="list">{m.events.map((e) => <li>{e}</li>)}</ul>
+        {m.avoid && <p class="small avoid"><strong>Less ideal:</strong> {m.avoid}</p>}
+        {toursFor(m).length > 0 && (
+          <>
+            <h4 class="small-h">Journeys that suit {m.name}</h4>
+            <ul class="tl" role="list">{toursFor(m).map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a> <span class="small muted">{t.days} days</span></li>)}</ul>
+          </>
+        )}
+      </div>
+      <ul class="go" role="list">
+        {m.go.map((s) => {
+          const d = destinationBySlug[s];
+          return d && (
+            <li><a href={`/destinations/${d.slug}/`}>
+              <div class="frame"><Photo src={`destinations/${d.slug}`} widths={[400, 600]} sizes="(max-width: 700px) 45vw, 16vw" /></div>
+              <span>{d.name}</span>
+            </a></li>
+          );
+        })}
+      </ul>
+    </div>
+  ))}
+</div>
+<style>
+  .tabs { display: grid; grid-template-columns: repeat(12, 1fr); border-bottom: 1px solid var(--line); margin-bottom: 3rem; }
+  .tabs button { all: unset; cursor: pointer; text-align: center; padding: 1rem 0; font-size: .9rem; position: relative; color: var(--ink-soft); }
+  .tabs button::after { content: ''; position: absolute; left: 15%; right: 15%; bottom: -1px; height: 2px; background: var(--marigold); transform: scaleX(0); transition: transform .4s var(--ease); }
+  .tabs button[aria-selected='true'] { color: var(--ink); font-weight: 700; }
+  .tabs button[aria-selected='true']::after { transform: scaleX(1); }
+  .tabs button:focus-visible { outline: 2px solid var(--marigold); }
+  .abbr { display: none; }
+  .mpanel:not([hidden]) { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 5vw, 5rem); animation: fadeUp .6s var(--ease); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(.75rem); } }
+  .mpanel h3 { font-size: var(--step-4); margin-bottom: 1rem; }
+  .small-h { font-family: var(--sans); font-size: .9rem; font-weight: 700; margin: 1.8rem 0 .6rem; }
+  .events { padding-left: 1.1em; margin: 0; }
+  .events li { margin-bottom: .3rem; }
+  .avoid { margin-top: 1.2rem; color: var(--ink-soft); }
+  .tl { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+  .go { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 1rem; align-content: start; }
+  .go a { text-decoration: none; display: grid; gap: .5rem; }
+  .go .frame { aspect-ratio: 4 / 5; }
+  .go li:nth-child(3n + 2) { transform: translateY(2.5rem); }
+  .go span { font-family: var(--serif); font-size: 1.1rem; }
+  .go a:hover span { text-decoration: underline; text-decoration-thickness: 1px; }
+  @media (max-width: 900px) {
+    .full { display: none; } .abbr { display: inline; }
+    .tabs { grid-template-columns: repeat(6, 1fr); }
+    .mpanel:not([hidden]) { grid-template-columns: 1fr; }
+    .go { grid-template-columns: repeat(2, 1fr); }
+    .go li:nth-child(3n + 2) { transform: none; }
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-months]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-mtab]')];
+    const select = (t: HTMLButtonElement, focus = false) => {
+      tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+      root.querySelectorAll<HTMLElement>('[role=tabpanel]').forEach((p) => (p.hidden = p.id !== t.getAttribute('aria-controls')));
+      if (focus) t.focus();
+      (window as any).__gsap?.ScrollTrigger.refresh();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => {
+        const k = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); select(tabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); }
+      });
+    });
+  });
+</script>

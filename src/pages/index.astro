@@ -1,0 +1,590 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/home/Hero.astro';
+import IndiaMap from '../components/home/IndiaMap.astro';
+import Photo from '../components/Photo.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { regions } from '../data/regions';
+import { destinations, destinationBySlug } from '../data/destinations';
+import { tours, tourBySlug } from '../data/tours';
+import { experiences, stays, months } from '../data/content';
+import { articles } from '../data/articles';
+import { SITE } from '../config/site';
+
+const SIGNATURE = ['golden-triangle', 'luxury-rajasthan-palaces', 'grand-india-discovery'];
+const regionName = Object.fromEntries(regions.map((r) => [r.slug, r.name]));
+const featured = ['golden-triangle', 'luxury-rajasthan-palaces', 'kerala-backwaters-nature', 'ladakh-expedition', 'tiger-safari', 'grand-india-discovery']
+  .map((s) => tourBySlug[s])
+  .map((t) => {
+    const rs = [...new Set(t.route.map((st) => st.d && destinationBySlug[st.d]?.region).filter(Boolean))] as string[];
+    return { ...t, where: rs.slice(0, 2).map((r) => regionName[r]).join(', ') + (rs.length > 2 ? ' and more' : '') };
+  });
+
+// "This way for ideas": ways to travel, each with two photos that fill the side columns on hover
+const ideas = [
+  { href: '/tours/type/golden-triangle/', label: 'The Golden Triangle', l: 'destinations/agra', r: 'destinations/jaipur' },
+  { href: '/tours/type/rajasthan/', label: 'Palaces of Rajasthan', l: 'destinations/udaipur', r: 'destinations/jaisalmer' },
+  { href: '/tours/type/wildlife/', label: 'Wildlife and tigers', l: 'experiences/tiger-safari', r: 'destinations/kaziranga' },
+  { href: '/tours/type/himalayan/', label: 'The high Himalaya', l: 'destinations/ladakh', r: 'destinations/spiti-valley' },
+  { href: '/tours/type/south-india/', label: 'Kerala and the South', l: 'experiences/houseboats', r: 'destinations/munnar' },
+  { href: '/tours/type/honeymoon/', label: 'Honeymoons', l: 'destinations/srinagar', r: 'experiences/beaches' },
+  { href: '/tours/type/family/', label: 'Family holidays', l: 'experiences/cooking', r: 'destinations/goa' },
+  { href: '/tours/type/luxury/', label: 'Luxury journeys', l: 'experiences/palace-stays', r: 'experiences/luxury-trains' },
+];
+const pickExp = ['palace-stays', 'tiger-safaris', 'houseboats', 'arts-crafts'].map((s) => experiences.find((e) => e.slug === s)!);
+const journal = articles.slice(0, 5);
+const arrow = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4.3-4.5-7.7a4.5 4.5 0 0 1 9 0c0 3.4-4.5 7.7-4.5 7.7Z" fill="none" stroke="currentColor" stroke-width="1.1"/><circle cx="8" cy="6.8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>';
+---
+<Base
+  title={`Tailor-Made India Tours & Luxury Holidays | ${SITE.name}`}
+  description="Private, tailor-made India tours for international travellers: Golden Triangle, Rajasthan palaces, Kerala backwaters, Himalayan journeys and tiger safaris, designed around you."
+  overlayHeader
+>
+  <Hero />
+
+  <!-- Introduction -->
+  <section class="intro" id="explore" aria-labelledby="intro-h">
+    <div class="wrap intro-grid">
+      <div class="intro-copy">
+        <h2 id="intro-h" class="script">Tailor-made private journeys</h2>
+        <p class="intro-big">We plan private journeys through India for travellers who want to feel a place, not just see it. Every route, hotel and guide is chosen for you by specialists who live here, so the India you take home is entirely your own.</p>
+        <a href="/about/" class="btn btn-ghost">Our story <span class="arr" set:html={arrow} /></a>
+      </div>
+      <div class="intro-media">
+        <div class="im im-back" data-parallax="6"><Photo src="destinations/munnar" alt="" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        <div class="im im-front" data-parallax="16"><Photo src="destinations/udaipur" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 35vw" /></div>
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="seal-c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
+          <text textLength="286" lengthAdjust="spacing"><textPath href="#seal-c" textLength="286" lengthAdjust="spacing">Planned in India · Private · Unhurried · </textPath></text>
+          <path d="M60 46l3.2 10.8L74 60l-10.8 3.2L60 74l-3.2-10.8L46 60l10.8-3.2Z" fill="currentColor" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Regions showcase -->
+  <div class="sc-pin" data-sc-pin style={`--n:${regions.length}`}>
+  <section class="showcase on-dark" aria-roledescription="carousel" aria-label="Regions of India" data-showcase>
+    {regions.map((r, i) => {
+      const ds = destinations.filter((d) => d.region === r.slug).slice(0, 3);
+      return (
+        <div class:list={['sc-slide', { on: i === 0 }]} data-sc={i} aria-hidden={i === 0 ? 'false' : 'true'} role="group" aria-roledescription="slide" aria-label={r.name}>
+          <div class="sc-bg"><Photo src={r.hero} alt="" widths={[800, 1400, 2000]} sizes="100vw" /></div>
+          <div class="sc-stack">
+            {ds.map((d, k) => <div class={`sc-card c${k}`}><Photo src={`destinations/${d.slug}`} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 38vw" /></div>)}
+          </div>
+          <a class="sc-name" href={`/regions/${r.slug}/`} tabindex={i === 0 ? 0 : -1}><span>{r.name}</span></a>
+          <p class="sc-line">{r.short}</p>
+        </div>
+      );
+    })}
+    <div class="sc-bar">
+      <button type="button" class="sc-arr" data-sc-prev aria-label="Previous region"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <ol class="sc-tabs" role="list">
+        {regions.map((r, i) => <li><button type="button" class:list={['sc-tab', { on: i === 0 }]} data-sc-go={i} aria-label={`Show ${r.name}`} aria-current={i === 0 ? 'true' : undefined}><span class="n">{String(i + 1).padStart(2, '0')}</span>{r.name.replace(/ India$/, '').replace('Himalayan', 'Himalaya').replace('Indian Islands', 'Islands')}</button></li>)}
+      </ol>
+      <button type="button" class="sc-arr" data-sc-next aria-label="Next region"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+    <div class="sc-prog" aria-hidden="true"><i data-sc-prog></i></div>
+  </section>
+  </div>
+
+  <!-- This way for ideas -->
+  <section class="ideas" aria-labelledby="ideas-h" data-ideas>
+    <div class="wrap">
+      <p class="script center">Your next journey</p>
+      <h2 id="ideas-h" class="sec-h center">This way for <em>ideas</em></h2>
+    </div>
+    <div class="ideas-body">
+      <div class="side side-l" aria-hidden="true">
+        {ideas.map((it, i) => <div class:list={['side-img', { on: i === 0 }]} data-side={i}><Photo src={it.l} alt="" widths={[640, 960, 1280]} sizes="45vw" /></div>)}
+      </div>
+      <div class="ideas-mid">
+        <div class="toggle" role="tablist" aria-label="Browse ideas">
+          <button type="button" role="tab" id="t-type" aria-selected="true" aria-controls="p-type" data-ideas-tab="type">By trip type</button>
+          <button type="button" role="tab" id="t-month" aria-selected="false" aria-controls="p-month" data-ideas-tab="month" tabindex="-1">By month</button>
+        </div>
+        <ul class="ideas-list" role="tabpanel" id="p-type" aria-labelledby="t-type">
+          {ideas.map((it, i) => <li><a href={it.href} data-idea={i}>{it.label}</a></li>)}
+        </ul>
+        <ul class="ideas-list months" role="tabpanel" id="p-month" aria-labelledby="t-month" hidden>
+          {months.map((m) => <li><a href="/best-time-to-visit-india/">{m.name}</a></li>)}
+        </ul>
+        <a href="/trip-finder/" class="unsure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l1.6 5.4L17 9l-5.4 1.6L10 16l-1.6-5.4L3 9l5.4-1.6Z" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>Not sure yet? Let our trip finder suggest one</a>
+      </div>
+      <div class="side side-r" aria-hidden="true">
+        {ideas.map((it, i) => <div class:list={['side-img', { on: i === 0 }]} data-side={i}><Photo src={it.r} alt="" widths={[640, 960, 1280]} sizes="45vw" /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll-expanding film -->
+  <section class="film on-dark" aria-label="Pangong Tso, Ladakh" data-film>
+    <div class="film-pin">
+      <div class="film-frame" data-film-frame>
+        <video muted loop playsinline preload="none" aria-hidden="true" data-film-video>
+          <source src="/video/pangong-ladakh.webm" type="video/webm" />
+        </video>
+        <div class="film-poster"><Photo src="destinations/ladakh" alt="" widths={[800, 1400, 2000]} sizes="100vw" /></div>
+      </div>
+      <div class="film-copy" data-film-copy>
+        <p class="script">Step inside</p>
+        <p class="film-h">Roads that climb to the roof of the world</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The heart of your journey / stays -->
+  <section class="heart on-dark" aria-labelledby="guest-h">
+    <div class="heart-run" aria-hidden="true">
+      <div class="run-img"><Photo src="experiences/desert-camping" alt="" widths={[640, 960, 1280]} sizes="35vw" /></div>
+      <p class="run-text" data-run>The heart of <em>your</em> journey ◆ The heart of <em>your</em> journey</p>
+    </div>
+    <div class="wrap guest">
+      <div class="guest-img"><Photo src="stays/heritage-palaces" widths={[500, 900]} sizes="(max-width: 800px) 100vw, 36vw" /></div>
+      <div class="guest-copy">
+        <h2 id="guest-h" class="script">Be our guest</h2>
+        <p>Where you sleep is part of the story. A lake palace in Udaipur, a merchant’s haveli in Shekhawati, a planter’s bungalow above the tea fields of Munnar: we know these places personally, and match each stay to your taste, your pace and the way you like to travel.</p>
+        <a href="/accommodation/" class="btn btn-ghost">Discover where you’ll stay <span class="arr" set:html={arrow} /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Itineraries -->
+  <section class="trips" aria-labelledby="trips-h">
+    <div class="wrap">
+      <p class="script center">Get inspired</p>
+      <h2 id="trips-h" class="sec-h center">Swap the guidebook<br />for a <em>good story</em></h2>
+      <p class="sec-intro center">These sample journeys show the kind of experiences we love to plan: the ones you won’t find in a guidebook. Each one is only a starting point. Your specialist reshapes the route, pace and hotels around you, or begins again from a blank page.</p>
+      <ul class="trip-grid" role="list">
+        {featured.map((t) => (
+          <li class="trip">
+            <a href={`/tours/${t.slug}/`}>
+              <Photo src={t.image} widths={[500, 900]} sizes="(max-width: 700px) 100vw, (max-width: 1000px) 60vw, 40vw" />
+              {SIGNATURE.includes(t.slug) && <span class="trip-badge">Signature</span>}
+              <span class="trip-txt">
+                <span class="trip-where"><span set:html={pin} />{t.where}</span>
+                <span class="trip-name">{t.name}</span>
+                <span class="trip-len">{t.days - 1} nights, private and tailor-made</span>
+                <span class="trip-more">More info</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="center trips-foot"><a href="/tours/" class="btn btn-ghost">View all {tours.length} journeys <span class="arr" set:html={arrow} /></a></div>
+    </div>
+  </section>
+
+  <IndiaMap />
+
+  <!-- Featured stays carousel -->
+  <section class="stays" aria-labelledby="stays-h" data-stays>
+    <div class="wrap">
+      <p class="script center">Featured stays</p>
+      <h2 id="stays-h" class="sec-h center">Where palaces and tea <em>gardens</em> meet</h2>
+      <p class="sec-intro center">Heritage palace, jungle lodge or Kerala houseboat? Browse the kinds of places we love, then we weave your favourites into a journey with your private driver, guides and experiences.</p>
+    </div>
+    <div class="st-stage">
+      <ul class="st-track" role="list" data-st-track>
+        {stays.map((s, i) => (
+          <li class:list={['st', { on: i === 0, far: i > 1 && i < stays.length - 1 }]} data-st={i} aria-hidden={i === 0 ? 'false' : 'true'} style={`--o:${i === stays.length - 1 ? -1 : i}`}>
+            <div class="st-img"><Photo src={s.image} widths={[600, 1000]} sizes="(max-width: 800px) 70vw, 30vw" /></div>
+            <div class="st-txt">
+              <h3>{s.name}</h3>
+              <p class="st-where"><span set:html={pin} />{s.where}</p>
+              <p class="st-line">{s.line}</p>
+              <a href={`/accommodation/#${s.slug}`} class="btn btn-ghost btn-sm" tabindex={i === 0 ? 0 : -1}>More info</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <button type="button" class="st-arr prev" data-st-prev aria-label="Previous stay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+      <button type="button" class="st-arr next" data-st-next aria-label="Next stay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button>
+    </div>
+    <div class="ornament" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div>
+  </section>
+
+  <!-- Experiences -->
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <p class="script center">On the ground</p>
+      <h2 id="close-h" class="sec-h center">Get up <em>close</em></h2>
+      <p class="sec-intro center">The moments people remember are rarely on a postcard: a block-printer’s workshop, a dawn drive through tiger country, dinner cooked in a family kitchen. We build them into every journey.</p>
+      <ul class="close-grid" role="list">
+        {pickExp.map((e) => (
+          <li>
+            <a href={`/experiences/#${e.slug}`} class="cl">
+              <Photo src={e.image} widths={[400, 700]} sizes="(max-width: 700px) 100vw, 34vw" />
+              <span class="cl-txt"><span class="cl-name">{e.name}</span><span class="cl-line">{e.line}</span></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="center"><a href="/experiences/" class="btn btn-ghost">All {experiences.length} experiences <span class="arr" set:html={arrow} /></a></div>
+      <div class="ornament" aria-hidden="true"><span><i></i><i></i><i></i><i></i></span></div>
+    </div>
+  </section>
+
+  <!-- Journal -->
+  <section class="journal" aria-labelledby="journal-h">
+    <div class="wrap">
+      <h2 id="journal-h" class="sec-h center">Discover an India <em>far</em><br />from the well-trodden path</h2>
+      <div class="j-grid">
+        {journal.map((a, i) => (
+          <article class:list={['j', { lead: i === 0 }]}>
+            <a href={`/journal/${a.slug}/`}>
+              <div class="j-img"><Photo src={a.image} widths={i === 0 ? [700, 1100] : [400, 700]} sizes={i === 0 ? '(max-width: 900px) 92vw, 46vw' : '(max-width: 900px) 60vw, 26vw'} /></div>
+              <h3>{a.title}</h3>
+            </a>
+            <p class="tags"><span class="tag">{a.category}</span><span class="tag">{a.minutes}-minute read</span></p>
+          </article>
+        ))}
+        <div class="j-foot"><a href="/journal/" class="btn btn-ghost">View all articles <span class="arr" set:html={arrow} /></a></div>
+      </div>
+    </div>
+  </section>
+
+  <FinalCta />
+</Base>
+
+<style>
+  section { position: relative; }
+  .center { text-align: center; margin-inline: auto; }
+
+  /* Introduction */
+  .intro { padding-block: clamp(5rem, 9vw, 8.5rem); }
+  .intro-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(2rem, 6vw, 7rem); align-items: center; }
+  .intro-big { font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 60; font-size: clamp(1.6rem, 1rem + 1.75vw, 2.6rem); line-height: 1.12; letter-spacing: -.012em; color: var(--ink); margin: 0 0 2.4rem; }
+  .intro-media { position: relative; height: clamp(26.25rem, 46vw, 42.5rem); }
+  .im { position: absolute; overflow: hidden; }
+  .im :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .im-back { top: 0; right: 0; width: 62%; aspect-ratio: 3 / 4; }
+  .im-front { left: 4%; bottom: 0; width: 46%; aspect-ratio: 3 / 4.2; box-shadow: 0 1.875rem 3.75rem -30px rgba(44,38,35,.45); }
+  .seal { position: absolute; left: 12%; top: 9%; width: clamp(6rem, 9vw, 8rem); color: var(--ink); animation: spin 40s linear infinite; }
+  .seal text { font-family: var(--sans); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; fill: currentColor; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Showcase */
+  /* The section stays on screen while the page scrolls past it; each stretch of scroll moves to the next region */
+  .sc-pin { position: relative; height: calc(100svh + (var(--n) - 1) * 55vh); }
+  .sc-pin > .showcase { position: sticky; top: 0; }
+  .sc-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; z-index: 4; background: rgba(244,243,239,.12); }
+  .sc-prog i { display: block; height: 100%; background: var(--limewash); transform-origin: left; transform: scaleX(var(--p, 0)); }
+  .showcase { height: 100svh; min-height: 40rem; overflow: hidden; background: #2c2623; }
+  .sc-slide { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; visibility: hidden; transition: opacity 1s var(--ease), visibility 1s; }
+  .sc-slide.on { opacity: 1; visibility: visible; }
+  .sc-bg { position: absolute; inset: 0; }
+  .sc-bg :global(img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.5) saturate(.9); transform: scale(1.06); transition: transform 6s linear; }
+  .sc-slide.on .sc-bg :global(img) { transform: scale(1); }
+  .sc-stack { position: relative; width: clamp(12.5rem, 19vw, 18.75rem); aspect-ratio: 3 / 4; margin-top: -4vh; }
+  .sc-card { position: absolute; inset: 0; overflow: hidden; box-shadow: 0 1.875rem 3.75rem -20px rgba(0,0,0,.55); transition: transform 1.2s var(--ease); }
+  .sc-card :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .c0 { transform: rotate(-8deg) translate(-38%, 6%); } .c1 { transform: rotate(7deg) translate(36%, -4%); } .c2 { transform: rotate(-1deg); }
+  .sc-slide:not(.on) .c0, .sc-slide:not(.on) .c1 { transform: rotate(0); }
+  .sc-name { position: absolute; left: 0; right: 0; top: 50%; transform: translateY(-58%); text-align: center; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(3rem, .8rem + 7.6vw, 8.6rem); text-transform: uppercase; letter-spacing: .005em; line-height: .9; color: var(--limewash); text-decoration: none; text-shadow: 0 .375rem 3.125rem rgba(0,0,0,.3); opacity: 0; transition: opacity .35s ease; padding-inline: var(--gutter); }
+  .sc-name span { background: linear-gradient(currentColor, currentColor) 50% 100% / 0 1px no-repeat; transition: background-size .6s var(--ease); }
+  .sc-name:hover span { background-size: 100% 1px; }
+  .sc-slide.on .sc-name { opacity: 1; transition: opacity .8s ease .45s; }
+  .sc-line { position: absolute; left: 0; right: 0; bottom: clamp(7rem, 15vh, 9rem); text-align: center; margin: 0; color: rgba(244,243,239,.85); font-size: 1rem; opacity: 0; transition: opacity .35s; padding-inline: var(--gutter); }
+  .sc-slide.on .sc-line { opacity: 1; transition: opacity .8s ease .6s; }
+  .sc-bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; gap: 1rem; padding: 1.4rem var(--gutter) 1.8rem; border-top: 1px solid rgba(244,243,239,.18); }
+  .sc-tabs { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; justify-content: space-between; gap: 1.1rem; overflow-x: auto; scrollbar-width: none; }
+  .sc-tab { background: none; border: 0; color: rgba(255,255,255,.5); font-family: var(--serif); font-weight: 300; font-size: clamp(.95rem, .55rem + .55vw, 1.3rem); text-transform: uppercase; letter-spacing: .02em; white-space: nowrap; cursor: pointer; padding: .4rem 0; display: flex; gap: .55rem; align-items: baseline; transition: color .4s; }
+  .sc-tab .n { font-family: var(--sans); font-size: .7rem; letter-spacing: .04em; }
+  .sc-tab:hover, .sc-tab.on { color: var(--limewash); }
+  .sc-arr { flex: none; width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid rgba(244,243,239,.4); background: transparent; color: var(--limewash); cursor: pointer; display: grid; place-items: center; transition: background .3s; }
+  .sc-arr:hover { background: rgba(244,243,239,.14); }
+  .sc-arr svg { width: 1.125rem; }
+
+  /* Ideas */
+  .ideas { padding-block: clamp(5rem, 8vw, 7.5rem) clamp(5rem, 9vw, 8rem); }
+  .ideas-body { display: grid; grid-template-columns: 1fr minmax(0, 2.4fr) 1fr; gap: 2rem; align-items: start; margin-top: 3rem; padding-inline: var(--gutter); }
+  .side { position: relative; aspect-ratio: 3 / 5.2; overflow: hidden; }
+  .side-l { margin-top: 1rem; } .side-r { margin-top: -1rem; }
+  .side-img { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity .8s var(--ease), transform 1.4s var(--ease); }
+  .side-img.on { opacity: 1; transform: none; }
+  .side-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .ideas-mid { display: grid; justify-items: center; }
+  .toggle { display: inline-flex; padding: .25rem; border-radius: 999px; background: var(--limewash-2); margin-bottom: 2.6rem; }
+  .toggle button { border: 0; background: transparent; padding: .6rem 1.2rem; border-radius: 999px; font-size: .9rem; cursor: pointer; color: var(--ink); transition: background .35s var(--ease), color .35s; }
+  .toggle [aria-selected='true'] { background: var(--marigold); color: #fff; }
+  .ideas-list { list-style: none; margin: 0; padding: 0; text-align: center; }
+  .ideas-list a { display: inline-block; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 100; font-size: clamp(2rem, 1.1rem + 2.3vw, 3.5rem); line-height: 1.12; letter-spacing: -.01em; color: var(--ink); text-decoration: none; transition: color .35s, opacity .35s; }
+  .ideas-list.scrolling a { opacity: .45; }
+  .ideas-list.scrolling a.cur { opacity: 1; font-style: italic; }
+  .ideas-list:hover a { opacity: .45; }
+  .ideas-list a:hover, .ideas-list a:focus-visible { opacity: 1; font-style: italic; }
+  .months { columns: 2; column-gap: 3rem; }
+  .months a { font-size: clamp(1.8rem, 1rem + 1.8vw, 2.8rem); }
+  .unsure { margin-top: 2.4rem; display: inline-flex; gap: .55rem; align-items: center; font-size: .92rem; color: var(--ink); text-underline-offset: .3em; }
+  .unsure svg { width: 1.125rem; }
+
+  /* Film */
+  .film { height: 220vh; background: var(--limewash); }
+  .film-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: grid; place-items: center; }
+  .film-frame { position: absolute; inset: 0; clip-path: inset(var(--fy, 22%) var(--fx, 30%) round var(--fr, 0px)); background: #2c2623; }
+  .film-frame video, .film-poster, .film-poster :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .film-poster { transition: opacity 1s; }
+  .film.playing .film-poster { opacity: 0; }
+  .film-frame::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(20,16,14,.5), rgba(20,16,14,.15) 70%); opacity: var(--fo, 0); }
+  .film-copy { position: relative; z-index: 2; text-align: center; color: var(--limewash); opacity: var(--fo, 0); transform: translateY(calc((1 - var(--fo, 0)) * 1.875rem)); padding-inline: var(--gutter); }
+  .film-copy .script { color: rgba(244,243,239,.9); }
+  .film-h { font-family: var(--serif); font-weight: 300; font-size: clamp(2.4rem, 1.2rem + 3.6vw, 5.2rem); line-height: 1; letter-spacing: -.015em; max-width: 14ch; margin: 0 auto; }
+
+  /* Heart */
+  .heart { padding-block: clamp(5rem, 9vw, 8rem) clamp(5rem, 10vw, 9rem); overflow: hidden; }
+  .heart-run { position: relative; height: clamp(13.75rem, 24vw, 22.5rem); }
+  .run-img { position: absolute; left: clamp(2rem, 9vw, 9rem); top: 0; width: clamp(9.375rem, 13vw, 15rem); aspect-ratio: 3 / 4; overflow: hidden; z-index: 0; }
+  .run-img :global(img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.85); }
+  .run-text { position: absolute; left: 0; top: 34%; z-index: 1; margin: 0; white-space: nowrap; font-family: var(--serif); font-weight: 300; font-variation-settings: 'opsz' 144; font-size: clamp(5rem, 2rem + 9.4vw, 11rem); line-height: 1.1; letter-spacing: -.02em; color: var(--limewash); transform: translateX(var(--rx, 4%)); will-change: transform; }
+  .run-text em { font-style: italic; }
+  .guest { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; margin-top: clamp(1rem, 3vw, 3rem); }
+  .guest-img { justify-self: end; width: min(100%, 18.75rem); aspect-ratio: 4 / 5; overflow: hidden; }
+  .guest-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .guest-copy { max-width: 26rem; }
+  .guest-copy p { color: rgba(244,243,239,.85); font-size: .98rem; line-height: 1.6; margin-bottom: 2rem; }
+  .guest-copy .script { color: rgba(244,243,239,.85); }
+
+  /* Trips */
+  .trips { padding-block: clamp(5rem, 9vw, 8rem); }
+  .trip-grid { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) 0 3rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .trip a { position: relative; display: block; aspect-ratio: 1 / 1.08; overflow: hidden; color: var(--limewash); text-decoration: none; background: #2c2623; }
+  .trip :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .trip a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,14,0) 35%, rgba(20,16,14,.72)); }
+  .trip a:hover :global(img) { transform: scale(1.04); }
+  .trip-badge { position: absolute; top: 1rem; left: 1rem; z-index: 2; background: #6e270f; color: #fff; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; padding: .5em .8em; }
+  .trip-txt { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; display: grid; justify-items: center; text-align: center; gap: .5rem; padding: 0 1.5rem 2rem; }
+  .trip-where { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; }
+  .trip-where :global(svg) { width: .8125rem; }
+  .trip-name { font-family: var(--serif); font-weight: 300; font-size: clamp(1.5rem, 1.05rem + .9vw, 2.05rem); line-height: 1.08; text-wrap: balance; }
+  .trip-len { font-size: .8rem; opacity: .9; }
+  .trip-more { margin-top: .9rem; font-size: .82rem; border: 1px solid rgba(244,243,239,.7); border-radius: 999px; padding: .55rem 1.2rem; transition: background .3s, color .3s; }
+  .trip a:hover .trip-more { background: var(--limewash); color: var(--ink); }
+  .trips-foot { padding-bottom: clamp(1rem, 3vw, 2rem); border-bottom: 1px solid var(--line); }
+
+  /* Stays carousel */
+  .stays { padding-block: clamp(5rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem); overflow: hidden; }
+  .st-stage { --w: clamp(15rem, 27vw, 26.25rem); --g: clamp(1.5rem, 4vw, 4rem); position: relative; margin-top: clamp(3rem, 6vw, 5rem); }
+  .st-track { list-style: none; margin: 0; padding: 0; display: grid; justify-content: center; }
+  .st { grid-area: 1 / 1; width: var(--w); transform: translateX(calc(var(--o, 0) * (var(--w) + var(--g)))); transition: transform 1s var(--ease), opacity .8s; }
+  .st.far { opacity: 0; pointer-events: none; transition: none; }
+  .st-img { aspect-ratio: 4 / 3; overflow: hidden; transform: scale(.82); opacity: .45; transition: transform 1s var(--ease), opacity 1s var(--ease); }
+  .st.on .st-img { transform: none; opacity: 1; }
+  .st-img :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .st-txt { text-align: center; padding-top: 2rem; opacity: 0; transition: opacity .5s; display: grid; justify-items: center; }
+  .st.on .st-txt { opacity: 1; transition: opacity .8s .3s; }
+  .st-txt h3 { font-size: clamp(1.8rem, 1.2rem + 1.3vw, 2.8rem); color: var(--ink); margin-bottom: .6rem; }
+  .st-where { display: inline-flex; gap: .35rem; align-items: center; font-size: .82rem; margin: 0 0 1.2rem; }
+  .st-where :global(svg) { width: .8125rem; }
+  .st-line { font-size: .95rem; max-width: 26rem; margin-bottom: 1.6rem; }
+  .btn-sm { min-height: 2.375rem; font-size: .85rem; padding-inline: 1.1rem; }
+  .st-arr { position: absolute; top: calc(var(--w) * .375 - 1.375rem); width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 1px solid var(--line); background: var(--limewash); color: var(--ink); display: grid; place-items: center; cursor: pointer; z-index: 2; transition: background .3s; }
+  .st-arr:hover { background: var(--limewash-2); }
+  .st-arr svg { width: 1.125rem; }
+  .st-arr.prev { left: clamp(1rem, 2.85vw, 2.6rem); } .st-arr.next { right: clamp(1rem, 2.85vw, 2.6rem); }
+  .ornament { margin-top: clamp(4rem, 7vw, 6rem); }
+  .ornament span { display: inline-flex; }
+
+  /* Experiences */
+  .close { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem); }
+  .close-grid { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) auto 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 75rem; }
+  .cl { position: relative; display: block; aspect-ratio: 3 / 4.4; overflow: hidden; color: var(--limewash); text-decoration: none; background: #2c2623; }
+  .cl :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter .6s; }
+  .cl::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,14,0) 45%, rgba(20,16,14,.75)); }
+  .cl:hover :global(img) { transform: scale(1.05); }
+  .cl-txt { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.3rem; z-index: 2; display: grid; gap: .4rem; }
+  .cl-name { font-family: var(--serif); font-weight: 300; font-size: clamp(1.3rem, 1rem + .6vw, 1.7rem); line-height: 1.1; }
+  .cl-line { font-size: .82rem; line-height: 1.45; opacity: 0; max-height: 0; overflow: hidden; transition: opacity .5s, max-height .6s var(--ease); }
+  .cl:hover .cl-line, .cl:focus-visible .cl-line { opacity: .9; max-height: 6em; }
+
+  /* Journal */
+  .journal { padding-block: clamp(2rem, 4vw, 3.5rem) clamp(4rem, 8vw, 7rem); }
+  .j-grid { display: grid; grid-template-columns: 1.15fr .6fr .6fr; grid-template-rows: auto auto auto; gap: 2.4rem 2rem; margin-top: clamp(3rem, 6vw, 5rem); }
+  .j.lead { grid-row: 1 / 3; }
+  .j a { text-decoration: none; display: block; }
+  .j-img { aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 1.1rem; }
+  .j.lead .j-img { aspect-ratio: 1 / .78; }
+  .j-img :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
+  .j a:hover :global(img) { transform: scale(1.04); }
+  .j h3 { font-size: clamp(1.15rem, 1rem + .35vw, 1.4rem); line-height: 1.2; color: var(--ink); margin-bottom: .8rem; }
+  .j.lead h3 { font-size: clamp(1.8rem, 1.2rem + 1.4vw, 2.6rem); max-width: 18ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; }
+  .j-foot { grid-column: 2 / -1; }
+
+  @media (min-width: 1024px) { .sc-bar { padding-right: calc(var(--gutter) + 4rem); } }
+  @media (max-width: 1000px) {
+    .intro-grid { grid-template-columns: 1fr; }
+    .intro-media { height: clamp(23.75rem, 80vw, 37.5rem); }
+    .ideas-body { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .trip-grid { grid-template-columns: 1fr 1fr; }
+    .close-grid { grid-template-columns: 1fr 1fr; }
+    .j-grid { grid-template-columns: 1fr 1fr; }
+    .j.lead { grid-column: 1 / -1; grid-row: auto; }
+    .j-foot { grid-column: 1 / -1; }
+    .guest { grid-template-columns: 1fr; }
+    .guest-img { justify-self: start; }
+  }
+  @media (max-width: 700px) {
+    .sc-bar { padding-bottom: calc(3.5rem + 1rem); }
+    .sc-tabs { justify-content: flex-start; }
+    .sc-line { bottom: calc(3.5rem + 6.5rem); }
+    .months { columns: 1; }
+    .trip-grid { grid-template-columns: 1fr; }
+    .close-grid { grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .cl-line { display: none; }
+    .j-grid { grid-template-columns: 1fr; }
+    .st-stage { --w: 70vw; --g: 1rem; }
+    .film { height: 180vh; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .seal { animation: none; }
+    .film { height: auto; }
+    .film-pin { position: relative; height: 80vh; }
+    .film-frame { clip-path: none; }
+    .film-copy { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Runs fn whenever the scroll position changes (checked every frame, so smooth scrolling never skips a step)
+  const watchers: (() => void)[] = [];
+  const watchScroll = (fn: () => void) => { watchers.push(fn); fn(); };
+  let lastY = -1;
+  const loop = () => { if (scrollY !== lastY) { lastY = scrollY; watchers.forEach((f) => f()); } requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+
+  // Regions showcase: scrolling moves to the next region; tabs, arrows and swipe jump to a region's place in the scroll
+  const sc = document.querySelector<HTMLElement>('[data-showcase]');
+  const pin = document.querySelector<HTMLElement>('[data-sc-pin]');
+  if (sc && pin) {
+    const slides = [...sc.querySelectorAll<HTMLElement>('[data-sc]')];
+    const tabs = [...sc.querySelectorAll<HTMLButtonElement>('[data-sc-go]')];
+    const prog = sc.querySelector<HTMLElement>('[data-sc-prog]')!;
+    const N = slides.length;
+    let cur = 0;
+    const show = (n: number) => {
+      if (n === cur) return;
+      cur = n;
+      slides.forEach((s, k) => { const on = k === cur; s.classList.toggle('on', on); s.setAttribute('aria-hidden', String(!on)); s.querySelectorAll('a').forEach((a) => (a.tabIndex = on ? 0 : -1)); });
+      tabs.forEach((t, k) => { t.classList.toggle('on', k === cur); k === cur ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'); });
+      const bar = tabs[cur].closest('ol')!; const t = tabs[cur];
+      const br = bar.getBoundingClientRect(), tr = t.getBoundingClientRect();
+      bar.scrollTo({ left: bar.scrollLeft + tr.left - br.left - (br.width - tr.width) / 2, behavior: 'smooth' });
+    };
+    const span = () => pin.offsetHeight - innerHeight;
+    const onScroll = () => {
+      const p = Math.min(1, Math.max(0, -pin.getBoundingClientRect().top / span()));
+      prog.style.setProperty('--p', String(p));
+      show(Math.min(N - 1, Math.floor(p * N)));
+    };
+    watchScroll(onScroll); addEventListener('resize', onScroll);
+    const go = (n: number) => {
+      const k = Math.min(N - 1, Math.max(0, n));
+      const y = pin.getBoundingClientRect().top + scrollY + ((k + 0.5) / N) * span();
+      const l = (window as any).__lenis;
+      l && !reduce ? l.scrollTo(y, { duration: 1 }) : scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    tabs.forEach((t, k) => t.addEventListener('click', () => go(k)));
+    sc.querySelector('[data-sc-prev]')!.addEventListener('click', () => go(cur - 1));
+    sc.querySelector('[data-sc-next]')!.addEventListener('click', () => go(cur + 1));
+    let sx = 0, sy = 0; sc.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+    sc.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1)); });
+  }
+
+  // Ideas: tabs and side photos that follow the hovered idea
+  const ideas = document.querySelector<HTMLElement>('[data-ideas]');
+  if (ideas) {
+    const tabs = [...ideas.querySelectorAll<HTMLButtonElement>('[data-ideas-tab]')];
+    const select = (t: HTMLButtonElement) => tabs.forEach((x) => {
+      const on = x === t; x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1;
+      document.getElementById(x.getAttribute('aria-controls')!)!.hidden = !on;
+    });
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => select(t));
+      t.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(k + 1) % tabs.length]; select(n); n.focus(); } });
+    });
+    const sides = ideas.querySelectorAll<HTMLElement>('[data-side]');
+    const pick = (i: string) => sides.forEach((s) => s.classList.toggle('on', s.dataset.side === i));
+    ideas.querySelectorAll<HTMLElement>('[data-idea]').forEach((a) => {
+      a.addEventListener('mouseenter', () => pick(a.dataset.idea!));
+      a.addEventListener('focus', () => pick(a.dataset.idea!));
+    });
+    // While scrolling, the idea nearest the middle of the screen lights up and its photos show
+    const list = ideas.querySelector<HTMLElement>('#p-type')!;
+    const links = [...list.querySelectorAll<HTMLElement>('[data-idea]')];
+    let last = '';
+    const follow = () => {
+      if (list.hidden || list.matches(':hover')) return;
+      const r = list.getBoundingClientRect();
+      const inView = r.bottom > innerHeight * .2 && r.top < innerHeight * .8;
+      list.classList.toggle('scrolling', inView);
+      if (!inView) return;
+      const mid = innerHeight / 2;
+      let best = links[0], d = Infinity;
+      for (const a of links) { const b = a.getBoundingClientRect(); const dd = Math.abs(b.top + b.height / 2 - mid); if (dd < d) { d = dd; best = a; } }
+      if (best.dataset.idea === last) return;
+      last = best.dataset.idea!;
+      links.forEach((a) => a.classList.toggle('cur', a === best));
+      pick(last);
+    };
+    watchScroll(follow);
+  }
+
+  // Film: the frame opens to full screen as you scroll, and the clip plays only while visible
+  const film = document.querySelector<HTMLElement>('[data-film]');
+  if (film) {
+    const v = film.querySelector<HTMLVideoElement>('[data-film-video]')!;
+    const saveData = (navigator as any).connection?.saveData;
+    const onScroll = () => {
+      const r = film.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+      const e = 1 - Math.pow(1 - Math.min(1, p * 1.6), 3);
+      film.style.setProperty('--fy', `${(1 - e) * 22}%`);
+      film.style.setProperty('--fx', `${(1 - e) * 30}%`);
+      film.style.setProperty('--fo', String(Math.min(1, Math.max(0, (p - .35) * 3))));
+    };
+    if (!reduce) { addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+    if (!reduce && !saveData) {
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) { v.preload = 'auto'; v.play().then(() => film.classList.add('playing')).catch(() => {}); }
+        else v.pause();
+      }, { threshold: .15 }).observe(film);
+    }
+  }
+
+  // Heart: the large line drifts sideways with scroll
+  const run = document.querySelector<HTMLElement>('[data-run]');
+  if (run && !reduce) {
+    const sec = run.closest('section')!;
+    const upd = () => { const r = sec.getBoundingClientRect(); const p = (innerHeight - r.top) / (innerHeight + r.height); run.style.setProperty('--rx', `${4 - p * 40}%`); };
+    addEventListener('scroll', upd, { passive: true }); upd();
+  }
+
+  // Stays carousel
+  const stays = document.querySelector<HTMLElement>('[data-stays]');
+  if (stays) {
+    const track = stays.querySelector<HTMLElement>('[data-st-track]')!;
+    const items = [...track.querySelectorAll<HTMLElement>('[data-st]')];
+    let cur = 0;
+    const N = items.length;
+    const show = (n: number) => {
+      cur = (n + N) % N;
+      items.forEach((it, k) => {
+        let o = (k - cur + N) % N; if (o > N / 2) o -= N;
+        it.style.setProperty('--o', String(o));
+        it.classList.toggle('far', Math.abs(o) > 1);
+        const on = o === 0; it.classList.toggle('on', on); it.setAttribute('aria-hidden', String(!on)); it.querySelectorAll('a').forEach((a) => (a.tabIndex = on ? 0 : -1));
+      });
+    };
+    show(0);
+    stays.querySelector('[data-st-prev]')!.addEventListener('click', () => show(cur - 1));
+    stays.querySelector('[data-st-next]')!.addEventListener('click', () => show(cur + 1));
+    items.forEach((it, k) => it.querySelector('.st-img')!.addEventListener('click', () => k !== cur && show(k)));
+    let sx = 0; track.addEventListener('touchstart', (e) => (sx = e.touches[0].clientX), { passive: true });
+    track.addEventListener('touchend', (e) => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+  }
+</script>

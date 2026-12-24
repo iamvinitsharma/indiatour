@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import { faqs } from '../data/content';
+const crumbs = [{ name: 'FAQs', href: '/faqs/' }];
+const extra = [
+  { q: 'Do you arrange international flights?', a: 'We plan everything within India, including domestic flights and trains. Most travellers book international flights themselves; we can advise on the best arrival airports for your route.' },
+  { q: 'How far ahead should I book?', a: 'Three to six months ahead is ideal for the October to March season, and earlier for Christmas, New Year, festivals and tiger safaris in spring.' },
+  { q: 'What currency should I bring?', a: 'The Indian rupee (INR) cannot be bought widely outside India. Use ATMs on arrival or exchange at the airport; cards and UPI payments are widely accepted in cities.' },
+  { q: 'Do I need vaccinations?', a: 'Consult a travel health clinic six to eight weeks before departure for advice based on your health and route.' },
+];
+const all = [...faqs, ...extra];
+---
+<Base title="India Travel FAQs for International Visitors" description="Answers to common questions about travelling in India: visas, the best time to visit, safety, money, health, inclusions and tailor-made private tours." crumbs={crumbs} schema={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: all.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}>
+  <PageHero variant="plain" title="Questions and answers" lede="Clear answers for international travellers planning a journey through India. Can’t find yours? Ask us directly." crumbs={crumbs} />
+  <section class="section-tight"><div class="wrap narrow"><Faq items={all} /></div></section>
+  <FinalCta />
+</Base>
+<style>.narrow { max-width: 56.25rem; } .section-tight { padding-bottom: 6rem; }</style>

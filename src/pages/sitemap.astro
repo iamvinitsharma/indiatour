@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { regions } from '../data/regions';
+import { destinationsByRegion } from '../data/destinations';
+import { tours, COLLECTIONS } from '../data/tours';
+import { articles } from '../data/articles';
+const crumbs = [{ name: 'Sitemap', href: '/sitemap/' }];
+const main = [['/', 'Home'], ['/destinations/', 'All destinations'], ['/tours/', 'All India tours'], ['/experiences/', 'Experiences'], ['/accommodation/', 'Places to stay'], ['/best-time-to-visit-india/', 'Best time to visit India'], ['/trip-finder/', 'Trip finder'], ['/plan-your-trip/', 'Plan your trip'], ['/about/', 'About us'], ['/why-travel-with-us/', 'Why travel with us'], ['/journal/', 'Travel journal'], ['/faqs/', 'FAQs'], ['/contact/', 'Contact'], ['/privacy-policy/', 'Privacy policy'], ['/terms/', 'Terms and conditions'], ['/booking-conditions/', 'Booking and cancellation'], ['/credits/', 'Image credits']];
+---
+<Base title="Sitemap" description="Every page on the website, organised by section." crumbs={crumbs}>
+  <PageHero variant="plain" title="Sitemap" crumbs={crumbs} />
+  <div class="wrap cols">
+    <section><h2>Main pages</h2><ul>{main.map(([h, n]) => <li><a href={h}>{n}</a></li>)}</ul></section>
+    <section><h2>Tour collections</h2><ul>{Object.entries(COLLECTIONS).map(([k, c]) => <li><a href={`/tours/type/${k}/`}>{c.name}</a></li>)}</ul><h2>Tours</h2><ul>{tours.map((t) => <li><a href={`/tours/${t.slug}/`}>{t.name}</a></li>)}</ul></section>
+    <section>{regions.map((r) => <><h2><a href={`/regions/${r.slug}/`}>{r.name}</a></h2><ul>{destinationsByRegion(r.slug).map((d) => <li><a href={`/destinations/${d.slug}/`}>{d.name}</a></li>)}</ul></>)}</section>
+    <section><h2>Journal</h2><ul>{articles.map((a) => <li><a href={`/journal/${a.slug}/`}>{a.title}</a></li>)}</ul></section>
+  </div>
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 3rem; padding-bottom: 6rem; }
+  h2 { font-size: 1.3rem; margin: 1.5rem 0 .6rem; } h2 a { text-decoration: none; }
+  ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; font-size: .95rem; }
+</style>

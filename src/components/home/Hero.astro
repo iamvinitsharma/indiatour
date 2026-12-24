@@ -1,0 +1,101 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+// Openly licensed clips from Wikimedia Commons (CC BY-SA 4.0) — see /credits/. Replace with brand footage before launch.
+const clips = [
+  { src: '/video/taj-mahal.webm', place: 'Taj Mahal, Agra' },
+  { src: '/video/pangong-ladakh.webm', place: 'Pangong Tso, Ladakh' },
+];
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.jpg', { eager: true });
+const posterMod = files['/src/assets/images/destinations/agra.jpg'];
+const poster = posterMod ? (await getImage({ src: posterMod.default, width: Math.min(2560, posterMod.default.width), format: 'webp', quality: 84 })).src : '';
+---
+<section class="hero" data-hero aria-labelledby="hero-h">
+  <div class="media" style={poster ? `background-image:url(${poster})` : ''}>
+    <video class="vid" data-hero-video muted playsinline preload="metadata" poster={poster} aria-hidden="true" data-clips={JSON.stringify(clips.map((c) => c.src))}>
+      <source src={clips[0].src} type="video/webm" />
+    </video>
+    <div class="shade"></div>
+  </div>
+
+  <div class="copy wrap">
+    <h1 id="hero-h">
+      <span class="line-mask"><span data-hero-line>India,</span></span>
+      <span class="line-mask"><span data-hero-line><em>beyond</em> the ordinary.</span></span>
+    </h1>
+    <p class="sub" data-hero-sub>Discover extraordinary landscapes, timeless traditions and unforgettable journeys through one of the world’s most captivating destinations.</p>
+    <div class="ctas" data-hero-sub>
+      <a href="#explore" class="btn btn-light" data-magnetic>Explore India</a>
+      <a href="/plan-your-trip/" class="btn btn-ghost">Design my journey</a>
+    </div>
+  </div>
+
+  <div class="foot wrap" data-hero-sub>
+    <span class="place small" data-hero-place>{clips[0].place}</span>
+    <button type="button" class="pause small" data-hero-pause aria-pressed="false">Pause video</button>
+    <a href="#explore" class="cue small">Scroll to discover<span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.1"/></svg></span></a>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; height: 100svh; min-height: 38.75rem; overflow: hidden; color: var(--limewash); background: #1c1714; }
+  .media { position: absolute; inset: 0; background-size: cover; background-position: center; }
+  .vid { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--ease); }
+  .vid.ready { opacity: 1; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,16,14,.35) 0%, rgba(20,16,14,.05) 35%, rgba(20,16,14,.2) 60%, rgba(20,16,14,.72) 100%); }
+  .copy { position: absolute; left: 0; right: 0; bottom: calc(3.5rem + clamp(4.5rem, 12vh, 7.5rem)); z-index: 2; }
+    h1 { color: var(--limewash); font-size: clamp(2.7rem, 1.3rem + 3.7vw, 5.4rem); font-weight: 300; line-height: .98; letter-spacing: -.025em; }
+  h1 em { font-style: italic; padding-right: .14em; }
+  .line-mask { padding-right: .08em; }
+  .sub { margin: 1.2rem 0 0; max-width: 31rem; font-size: 1.12rem; color: rgba(244,243,239,.88); }
+  .ctas { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.8rem; }
+  :global(.btn-light) { --bg: var(--limewash); --fg: var(--ink); }
+  :global(.btn-light:hover) { --bg: #fff; }
+  .foot { position: absolute; left: 0; right: 0; bottom: calc(3.5rem + 1.2rem); z-index: 2; display: flex; align-items: center; gap: 1.5rem; }
+  .place { opacity: .8; }
+  .pause { all: unset; cursor: pointer; opacity: .85; border: 1px solid rgba(244,243,239,.45); border-radius: 999px; padding: .3rem .85rem; transition: background .3s; }
+  .pause:hover { background: rgba(244,243,239,.14); }
+  .pause:focus-visible { outline: 2px solid var(--limewash); }
+  .cue { margin-left: auto; margin-right: 4.75rem; display: flex; align-items: center; gap: .8rem; text-decoration: none; }
+  .cue span { width: 2.625rem; height: 2.625rem; border-radius: 50%; border: 1px solid rgba(244,243,239,.6); display: grid; place-items: center; transition: background .3s; }
+  .cue span svg { width: 1rem; animation: bob 2.4s var(--ease) infinite; }
+  .cue:hover span { background: rgba(244,243,239,.14); }
+  @keyframes bob { 50% { transform: translateY(.1875rem); } }
+    @media (min-width: 1024px) { .copy { bottom: clamp(5.5rem, 13vh, 8.5rem); } .foot { bottom: 2rem; } }
+  @media (max-width: 700px) { .copy { bottom: calc(3.5rem + 4.2rem); } .cue { display: none; } .foot { bottom: calc(3.5rem + 1.1rem); } }
+</style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const video = hero?.querySelector<HTMLVideoElement>('[data-hero-video]');
+  if (hero && video) {
+    const clips: string[] = JSON.parse(video.dataset.clips || '[]');
+    const places = ['Taj Mahal, Agra', 'Pangong Tso, Ladakh'];
+    const placeEl = hero.querySelector<HTMLElement>('[data-hero-place]')!;
+    const pauseBtn = hero.querySelector<HTMLButtonElement>('[data-hero-pause]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = (navigator as any).connection?.saveData;
+    let i = 0, paused = reduce || saveData;
+    const load = (n: number) => { i = n % clips.length; video.src = clips[i]; placeEl.textContent = places[i] || ''; if (!paused) video.play().catch(() => {}); };
+    video.addEventListener('playing', () => video.classList.add('ready'));
+    video.addEventListener('ended', () => load(i + 1));
+    video.addEventListener('error', () => video.classList.remove('ready')); // poster image remains visible
+    const setPaused = (p: boolean) => { paused = p; p ? video.pause() : video.play().catch(() => {}); pauseBtn.textContent = p ? 'Play video' : 'Pause video'; pauseBtn.setAttribute('aria-pressed', String(p)); };
+    pauseBtn.addEventListener('click', () => setPaused(!paused));
+    if (paused) setPaused(true); else video.play().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); else if (!paused) video.play().catch(() => {}); });
+
+    const run = () => {
+      const g = (window as any).__gsap; if (!g || g.reduce) return;
+      const { gsap } = g;
+      gsap.from('[data-hero-line]', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.1, delay: 0.2 });
+      gsap.from('[data-hero-sub]', { opacity: 0, y: 16, duration: 1.2, ease: 'power3.out', delay: 0.6, stagger: 0.1 });
+      gsap.to(hero.querySelector('.media'), { yPercent: 18, scale: 1.06, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      gsap.to(hero.querySelector('.copy'), { yPercent: -30, opacity: 0, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: '70% top', scrub: true } });
+    };
+    const start = () => ((window as any).__gsap ? run() : window.addEventListener('load', run, { once: true }));
+    // Wait for the first-visit preloader so the headline animates as the curtain lifts
+    if (document.documentElement.classList.contains('preload') && !(window as any).__plDone) addEventListener('preloader:done', start, { once: true });
+    else start();
+  }
+</script>
