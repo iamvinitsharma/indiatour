@@ -129,8 +129,8 @@ const meta = (t: (typeof tours)[number]) => {
       empty.hidden = n > 0;
       const qs = new URLSearchParams();
       Object.entries(s).forEach(([k, v]) => { if (Array.isArray(v) ? v.length : v) qs.set(k, Array.isArray(v) ? v.join(',') : v); });
-      if (more) more.href = `/trip-finder/?${qs}`;
-      plan.href = `/plan-your-trip/?${qs}`;
+      if (more) more.href = `${import.meta.env.BASE_URL}trip-finder/?${qs}`;
+      plan.href = `${import.meta.env.BASE_URL}plan-your-trip/?${qs}`;
       if (full) history.replaceState(null, '', qs.toString() ? `?${qs}` : location.pathname);
       (window as any).__gsap?.ScrollTrigger.refresh();
     };

@@ -3,8 +3,8 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 // Openly licensed clips from Wikimedia Commons (CC BY-SA 4.0) — see /credits/. Replace with brand footage before launch.
 const clips = [
-  { src: '/video/taj-mahal.webm', place: 'Taj Mahal, Agra' },
-  { src: '/video/pangong-ladakh.webm', place: 'Pangong Tso, Ladakh' },
+  { src: `${import.meta.env.BASE_URL}video/taj-mahal.webm`, place: 'Taj Mahal, Agra' },
+  { src: `${import.meta.env.BASE_URL}video/pangong-ladakh.webm`, place: 'Pangong Tso, Ladakh' },
 ];
 const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.jpg', { eager: true });
 const posterMod = files['/src/assets/images/destinations/agra.jpg'];
