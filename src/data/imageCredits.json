@@ -440,20 +440,22 @@
   "source": "https://commons.wikimedia.org/wiki/File:Edapalayam_Palace_in_Thekkady,_Periyar_Lake_in_Periyar_Tiger_Reserve.JPG"
  },
  "destinations/udaipur": {
-  "title": "File:City Palace Udaipur Rajasthan India.JPG",
-  "alt": "The City Palace on the shore of Lake Pichola, Udaipur",
-  "artist": "Hirumon",
-  "license": "CC BY 3.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:City_Palace_Udaipur_Rajasthan_India.JPG"
+  "title": "Photo on Unsplash",
+  "alt": "Lake Pichola and the lit palaces of Udaipur at dusk",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1770665567859-129bbd144038",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "destinations/varanasi": {
-  "title": "File:Boats at sunrise Ganges River Varanasi Uttar Pradesh Schwiki.jpg",
-  "alt": "Wooden boats on the Ganges at sunrise, Varanasi",
-  "artist": "Schwiki",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "Wooden boats moored below the ghats of Varanasi",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1627938823193-fd13c1c867dd",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "experiences/beaches": {
   "title": "File:Palolem Beach, South Goa.jpg",
@@ -528,12 +530,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Umaid_Bhawan,_Jodhpur.jpg"
  },
  "experiences/photography": {
-  "title": "File:Nubra Valley 2.jpg",
-  "alt": "Sand dunes and mountains in the Nubra Valley, Ladakh",
-  "artist": "KennyOMG",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Nubra_Valley_2.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "A grey langur sitting on an old stone wall",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1765550032712-8292308ca321",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "experiences/spice-markets": {
   "title": "File:20191205 Spice market, Old Delhi 0711 6765.jpg",
@@ -544,20 +547,22 @@
   "source": "https://commons.wikimedia.org/wiki/File:20191205_Spice_market,_Old_Delhi_0711_6765.jpg"
  },
  "experiences/spiritual": {
-  "title": "File:Ganga Aarti at Varanasi in the evening.jpg",
-  "alt": "Evening Ganga Aarti on the ghats of Varanasi",
-  "artist": "Vimalinarc",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Ganga_Aarti_at_Varanasi_in_the_evening.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "Crowds gathering on the Varanasi ghats for the evening ceremony",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1717323821798-8cee2f6826ff",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "experiences/tiger-safari": {
-  "title": "File:080 Bengal tiger in Ranthambore National Park Photo by Giles Laurent.jpg",
-  "alt": "Bengal tiger in Ranthambore National Park",
-  "artist": "Giles Laurent",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:080_Bengal_tiger_in_Ranthambore_National_Park_Photo_by_Giles_Laurent.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "A tiger walking past a safari jeep",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1679451289926-d421c3b5ff43",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "experiences/village": {
   "title": "File:Majivala Village in Rajasthan.jpg",
@@ -576,12 +581,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Abhayaranya-yoga-ashram.jpg"
  },
  "hero/final-cta": {
-  "title": "File:Lake Pichola at sunset, Udaipur, Rajasthan, India.jpg",
-  "alt": "Lake Pichola at sunset, Udaipur",
-  "artist": "UnpetitproleX",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Lake_Pichola_at_sunset,_Udaipur,_Rajasthan,_India.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "Boats resting on a wide river under a cloudy sky",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1653501328649-c6e16f83d481",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "hero/hero-kerala": {
   "title": "File:Sunset at Alleppey backwaters.3.jpg",
@@ -615,6 +621,78 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Aks_The_Reflection_Taj_Mahal.jpg"
  },
+ "people/flute-player": {
+  "title": "Photo on Unsplash by Anil Reddy",
+  "alt": "A Rajasthani musician in a red turban playing a flute",
+  "artist": "Anil Reddy",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/FDs7pSs_wqE",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/folk-drummers": {
+  "title": "Photo on Unsplash",
+  "alt": "Folk musicians in red turbans sitting together before a performance",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1639575668829-c56a82db9f00",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/folk-musicians": {
+  "title": "Photo on Unsplash",
+  "alt": "Rajasthani folk musicians in red turbans playing drums",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1639575667162-3558baf3acf9",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/rajasthani-women": {
+  "title": "Photo on Unsplash",
+  "alt": "Rajasthani women and children in brightly coloured clothes",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1577604981316-298e453a19dd",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/sadhu-ghat": {
+  "title": "Photo on Unsplash",
+  "alt": "A man in a red robe walking up the steps of a riverside temple",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1705513941636-14929a86e5fa",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/smiling-man": {
+  "title": "Photo on Unsplash",
+  "alt": "A man in a red turban smiling in the street",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1577605047476-202951cec757",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/street-musician": {
+  "title": "Photo on Unsplash",
+  "alt": "A Rajasthani musician in a red turban playing a stringed instrument",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1544529569-38982a060348",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/turban-portrait": {
+  "title": "Photo on Unsplash by Varun Gaba",
+  "alt": "A smiling man in a red Rajasthani turban",
+  "artist": "Varun Gaba",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/_aBPWsi1K-w",
+  "note": "Supplied by client, downloaded from Unsplash"
+ },
  "stays/beach-resorts": {
   "title": "File:Varkala Beach cliff.jpg",
   "alt": "Cliffs above the beach at Varkala, Kerala",
@@ -632,12 +710,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Golden_Haveli_-_Mandawa_-_Rajasthan_-_IMG_2110.jpg"
  },
  "stays/heritage-palaces": {
-  "title": "File:Taj Lake Palace Udaipur from City Palace.jpg",
-  "alt": "The Lake Palace on Lake Pichola, Udaipur",
-  "artist": "Navneet Sharma",
-  "license": "CC BY-SA 4.0",
-  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Taj_Lake_Palace_Udaipur_from_City_Palace.jpg"
+  "title": "Photo on Unsplash",
+  "alt": "A palace hotel pool and pavilions above a lake at sunset",
+  "artist": "Unsplash photographer",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://images.unsplash.com/photo-1784620434437-8b33a3d62638",
+  "note": "Supplied by client, downloaded from Unsplash"
  },
  "stays/himalayan-resorts": {
   "title": "File:Bishnu temple, chini (kalpa) kinnaur 02.jpg",

@@ -23,13 +23,13 @@ const featured = ['golden-triangle', 'luxury-rajasthan-palaces', 'kerala-backwat
 // "This way for ideas": ways to travel, each with two photos that fill the side columns on hover
 const ideas = [
   { href: '/tours/type/golden-triangle/', label: 'The Golden Triangle', l: 'destinations/agra', r: 'destinations/jaipur' },
-  { href: '/tours/type/rajasthan/', label: 'Palaces of Rajasthan', l: 'destinations/udaipur', r: 'destinations/jaisalmer' },
+  { href: '/tours/type/rajasthan/', label: 'Palaces of Rajasthan', l: 'destinations/udaipur', r: 'people/street-musician' },
   { href: '/tours/type/wildlife/', label: 'Wildlife and tigers', l: 'experiences/tiger-safari', r: 'destinations/kaziranga' },
   { href: '/tours/type/himalayan/', label: 'The high Himalaya', l: 'destinations/ladakh', r: 'destinations/spiti-valley' },
   { href: '/tours/type/south-india/', label: 'Kerala and the South', l: 'experiences/houseboats', r: 'destinations/munnar' },
   { href: '/tours/type/honeymoon/', label: 'Honeymoons', l: 'destinations/srinagar', r: 'experiences/beaches' },
-  { href: '/tours/type/family/', label: 'Family holidays', l: 'experiences/cooking', r: 'destinations/goa' },
-  { href: '/tours/type/luxury/', label: 'Luxury journeys', l: 'experiences/palace-stays', r: 'experiences/luxury-trains' },
+  { href: '/tours/type/family/', label: 'Family holidays', l: 'people/rajasthani-women', r: 'people/folk-drummers' },
+  { href: '/tours/type/luxury/', label: 'Luxury journeys', l: 'stays/heritage-palaces', r: 'experiences/luxury-trains' },
 ];
 const pickExp = ['palace-stays', 'tiger-safaris', 'houseboats', 'arts-crafts'].map((s) => experiences.find((e) => e.slug === s)!);
 const journal = articles.slice(0, 5);
@@ -52,8 +52,8 @@ const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4
         <a href="/about/" class="btn btn-ghost">Our story <span class="arr" set:html={arrow} /></a>
       </div>
       <div class="intro-media">
-        <div class="im im-back" data-parallax="6"><Photo src="destinations/munnar" alt="" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
-        <div class="im im-front" data-parallax="16"><Photo src="destinations/udaipur" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 35vw" /></div>
+        <div class="im im-back" data-parallax="6"><Photo src="people/turban-portrait" alt="" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        <div class="im im-front" data-parallax="16"><Photo src="people/flute-player" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 35vw" /></div>
         <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="seal-c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
           <text textLength="286" lengthAdjust="spacing"><textPath href="#seal-c" textLength="286" lengthAdjust="spacing">Planned in India · Private · Unhurried · </textPath></text>
@@ -138,7 +138,7 @@ const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4
   <!-- The heart of your journey / stays -->
   <section class="heart on-dark" aria-labelledby="guest-h">
     <div class="heart-run" aria-hidden="true">
-      <div class="run-img"><Photo src="experiences/desert-camping" alt="" widths={[640, 960, 1280]} sizes="35vw" /></div>
+      <div class="run-img"><Photo src="people/folk-musicians" alt="" widths={[640, 960, 1280]} sizes="35vw" /></div>
       <p class="run-text" data-run>The heart of <em>your</em> journey ◆ The heart of <em>your</em> journey</p>
     </div>
     <div class="wrap guest">
