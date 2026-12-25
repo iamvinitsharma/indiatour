@@ -20,14 +20,15 @@ const featured = ['golden-triangle', 'luxury-rajasthan-palaces', 'kerala-backwat
     return { ...t, where: rs.slice(0, 2).map((r) => regionName[r]).join(', ') + (rs.length > 2 ? ' and more' : '') };
   });
 
+const faces = ['people/smiling-elder', 'people/yellow-veil', 'people/folk-singer', 'people/moustache-elder', 'people/kalbelia-dancer', 'people/turban-smile', 'people/camel-herders', 'people/stepwell', 'people/desert-musician', 'people/rajasthani-women', 'people/street-musician', 'people/rose-petals'];
 // "This way for ideas": ways to travel, each with two photos that fill the side columns on hover
 const ideas = [
   { href: '/tours/type/golden-triangle/', label: 'The Golden Triangle', l: 'destinations/agra', r: 'destinations/jaipur' },
   { href: '/tours/type/rajasthan/', label: 'Palaces of Rajasthan', l: 'destinations/udaipur', r: 'people/street-musician' },
-  { href: '/tours/type/wildlife/', label: 'Wildlife and tigers', l: 'experiences/tiger-safari', r: 'destinations/kaziranga' },
+  { href: '/tours/type/wildlife/', label: 'Wildlife and tigers', l: 'experiences/tiger-safari', r: 'stock/tiger-jeeps' },
   { href: '/tours/type/himalayan/', label: 'The high Himalaya', l: 'destinations/ladakh', r: 'destinations/spiti-valley' },
   { href: '/tours/type/south-india/', label: 'Kerala and the South', l: 'experiences/houseboats', r: 'destinations/munnar' },
-  { href: '/tours/type/honeymoon/', label: 'Honeymoons', l: 'destinations/srinagar', r: 'experiences/beaches' },
+  { href: '/tours/type/honeymoon/', label: 'Honeymoons', l: 'people/palace-guest', r: 'experiences/beaches' },
   { href: '/tours/type/family/', label: 'Family holidays', l: 'people/rajasthani-women', r: 'people/folk-drummers' },
   { href: '/tours/type/luxury/', label: 'Luxury journeys', l: 'stays/heritage-palaces', r: 'experiences/luxury-trains' },
 ];
@@ -52,7 +53,7 @@ const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4
         <a href="/about/" class="btn btn-ghost">Our story <span class="arr" set:html={arrow} /></a>
       </div>
       <div class="intro-media">
-        <div class="im im-back" data-parallax="6"><Photo src="people/turban-portrait" alt="" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
+        <div class="im im-back" data-parallax="6"><Photo src="people/smiling-elder" alt="" widths={[500, 900]} sizes="(max-width: 900px) 100vw, 40vw" /></div>
         <div class="im im-front" data-parallax="16"><Photo src="people/flute-player" widths={[500, 900]} sizes="(max-width: 900px) 90vw, 35vw" /></div>
         <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
           <defs><path id="seal-c" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0" /></defs>
@@ -227,6 +228,23 @@ const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4
     </div>
   </section>
 
+  <!-- Faces: a slow drifting row of portraits -->
+  <section class="faces on-dark" aria-labelledby="faces-h">
+    <div class="wrap faces-head">
+      <p class="script">Along the way</p>
+      <h2 id="faces-h" class="sec-h">The faces <em>of India</em></h2>
+      <p class="faces-intro">Musicians at a desert camp, a cook at her village fire, a herder at the edge of the dunes. The people you meet are what you will remember most, and we plan the time to stop and say hello.</p>
+    </div>
+    <div class="faces-track" data-faces>
+      <ul class="faces-row" role="list">
+        {faces.map((f, i) => <li class={`face f${i % 4}`}><Photo src={f} widths={[400, 700]} sizes="(max-width: 700px) 55vw, 20vw" /></li>)}
+      </ul>
+      <ul class="faces-row" role="list" aria-hidden="true">
+        {faces.map((f, i) => <li class={`face f${i % 4}`}><Photo src={f} alt="" widths={[400, 700]} sizes="(max-width: 700px) 55vw, 20vw" /></li>)}
+      </ul>
+    </div>
+  </section>
+
   <!-- Journal -->
   <section class="journal" aria-labelledby="journal-h">
     <div class="wrap">
@@ -388,6 +406,23 @@ const pin = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14.5s-4.5-4
   .ornament span { display: inline-flex; }
 
   /* Experiences */
+  /* Faces */
+  .faces { background: #2c2623; color: var(--limewash); padding-block: clamp(5rem, 8vw, 7.5rem); overflow: hidden; }
+  .faces-head { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4rem; align-items: end; margin-bottom: clamp(3rem, 5vw, 4.5rem); }
+  .faces-head .script, .faces-head .sec-h { grid-column: 1; margin: 0; text-align: left; }
+  .faces-head .sec-h { color: var(--limewash); }
+  .faces-intro { grid-column: 2; grid-row: 1 / span 2; margin: 0; max-width: 32rem; color: rgba(244,243,239,.75); line-height: 1.6; }
+  .faces-track { display: flex; width: max-content; animation: facesDrift 70s linear infinite; }
+  .faces-track:hover { animation-play-state: paused; }
+  .faces-row { list-style: none; margin: 0; padding: 0 0 0 1.2rem; display: flex; align-items: center; gap: 1.2rem; }
+  .face { width: clamp(11rem, 18vw, 19rem); aspect-ratio: 3 / 4; overflow: hidden; flex: none; }
+  .face.f1 { aspect-ratio: 4 / 5; margin-top: 4rem; } .face.f2 { aspect-ratio: 2 / 3; } .face.f3 { aspect-ratio: 1; margin-top: -3rem; }
+  .face :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+  .face:hover :global(img) { transform: scale(1.05); }
+  @keyframes facesDrift { to { transform: translateX(-50%); } }
+  @media (max-width: 800px) { .faces-head { grid-template-columns: 1fr; } .faces-intro { grid-column: 1; grid-row: auto; } .face { width: 55vw; } }
+  @media (prefers-reduced-motion: reduce) { .faces-track { animation: none; overflow-x: auto; width: auto; } .faces-row[aria-hidden] { display: none; } }
+
   .close { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 7vw, 6rem); }
   .close-grid { list-style: none; padding: 0; margin: clamp(3rem, 6vw, 5rem) auto 3rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 75rem; }
   .cl { position: relative; display: block; aspect-ratio: 3 / 4.4; overflow: hidden; color: var(--limewash); text-decoration: none; background: #2c2623; }

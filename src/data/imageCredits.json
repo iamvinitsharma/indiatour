@@ -581,13 +581,13 @@
   "source": "https://commons.wikimedia.org/wiki/File:Abhayaranya-yoga-ashram.jpg"
  },
  "hero/final-cta": {
-  "title": "Photo on Unsplash",
-  "alt": "Boats resting on a wide river under a cloudy sky",
-  "artist": "Unsplash photographer",
+  "title": "Photo on Unsplash by Gaurav Sharma",
+  "alt": "A tiger walking along a forest track with a safari jeep behind",
+  "artist": "Gaurav Sharma",
   "license": "Unsplash License",
   "licenseUrl": "https://unsplash.com/license",
-  "source": "https://images.unsplash.com/photo-1653501328649-c6e16f83d481",
-  "note": "Supplied by client, downloaded from Unsplash"
+  "source": "https://unsplash.com/photos/G0hzu3bLew4",
+  "note": "Supplied by client"
  },
  "hero/hero-kerala": {
   "title": "File:Sunset at Alleppey backwaters.3.jpg",
@@ -621,6 +621,42 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "source": "https://commons.wikimedia.org/wiki/File:Aks_The_Reflection_Taj_Mahal.jpg"
  },
+ "people/camel-herders": {
+  "title": "iStock image 143176635",
+  "alt": "Camel herders in white with red turbans sitting together in the desert",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 143176635)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/desert-dance": {
+  "title": "Unsplash+ photo",
+  "alt": "A Kalbelia dancer and musicians performing in the desert",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1718570257124-fb658d3c6f30",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/desert-musician": {
+  "title": "Unsplash+ photo",
+  "alt": "A musician in a turban playing a drum in the desert",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1718570256127-67e12234c81a",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/desert-performance": {
+  "title": "Unsplash+ photo",
+  "alt": "Folk dancers and musicians performing on desert sand",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1718570262641-54c3ea3142e9",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
  "people/flute-player": {
   "title": "Photo on Unsplash by Anil Reddy",
   "alt": "A Rajasthani musician in a red turban playing a flute",
@@ -648,6 +684,42 @@
   "source": "https://images.unsplash.com/photo-1639575667162-3558baf3acf9",
   "note": "Supplied by client, downloaded from Unsplash"
  },
+ "people/folk-singer": {
+  "title": "Unsplash+ photo",
+  "alt": "A Rajasthani singer in a red turban and white robes",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1718570262708-8e13c7129367",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/kalbelia-dancer": {
+  "title": "Unsplash+ photo",
+  "alt": "A dancer in a swirling black and gold skirt",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1718570261539-41ea8b88f7f1",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/moustache-elder": {
+  "title": "iStock image 698075654",
+  "alt": "An elderly man in a red turban with a long white moustache",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 698075654)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/palace-guest": {
+  "title": "iStock image 2160805567",
+  "alt": "A traveller reading by arched windows in a palace room",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 2160805567)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
  "people/rajasthani-women": {
   "title": "Photo on Unsplash",
   "alt": "Rajasthani women and children in brightly coloured clothes",
@@ -656,6 +728,15 @@
   "licenseUrl": "https://unsplash.com/license",
   "source": "https://images.unsplash.com/photo-1577604981316-298e453a19dd",
   "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/rose-petals": {
+  "title": "iStock image 2201941924",
+  "alt": "Hands sorting fresh pink rose petals",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 2201941924)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
  },
  "people/sadhu-ghat": {
   "title": "Photo on Unsplash",
@@ -666,6 +747,15 @@
   "source": "https://images.unsplash.com/photo-1705513941636-14929a86e5fa",
   "note": "Supplied by client, downloaded from Unsplash"
  },
+ "people/smiling-elder": {
+  "title": "Photo on Unsplash by Deepavali Gaind",
+  "alt": "A smiling man in a red turban and embroidered shawl at sunset",
+  "artist": "Deepavali Gaind",
+  "license": "Unsplash License",
+  "licenseUrl": "https://unsplash.com/license",
+  "source": "https://unsplash.com/photos/HPVp9M3SzVM",
+  "note": "Supplied by client"
+ },
  "people/smiling-man": {
   "title": "Photo on Unsplash",
   "alt": "A man in a red turban smiling in the street",
@@ -674,6 +764,15 @@
   "licenseUrl": "https://unsplash.com/license",
   "source": "https://images.unsplash.com/photo-1577605047476-202951cec757",
   "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/stepwell": {
+  "title": "iStock image 510969776",
+  "alt": "Women in colourful saris by the water at an old stone ghat",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 510969776)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
  },
  "people/street-musician": {
   "title": "Photo on Unsplash",
@@ -684,6 +783,15 @@
   "source": "https://images.unsplash.com/photo-1544529569-38982a060348",
   "note": "Supplied by client, downloaded from Unsplash"
  },
+ "people/textile-dyer": {
+  "title": "iStock image 2264343368",
+  "alt": "A woman laying out brightly dyed fabric to dry",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 2264343368)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
  "people/turban-portrait": {
   "title": "Photo on Unsplash by Varun Gaba",
   "alt": "A smiling man in a red Rajasthani turban",
@@ -692,6 +800,33 @@
   "licenseUrl": "https://unsplash.com/license",
   "source": "https://unsplash.com/photos/_aBPWsi1K-w",
   "note": "Supplied by client, downloaded from Unsplash"
+ },
+ "people/turban-smile": {
+  "title": "iStock image 929486042",
+  "alt": "A smiling elderly man in a red turban",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 929486042)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/village-cook": {
+  "title": "iStock image 1440960400",
+  "alt": "A woman in a red veil cooking over an open fire outdoors",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 1440960400)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "people/yellow-veil": {
+  "title": "iStock image 168306227",
+  "alt": "A Rajasthani woman holding a bright yellow veil",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 168306227)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
  },
  "stays/beach-resorts": {
   "title": "File:Varkala Beach cliff.jpg",
@@ -757,5 +892,104 @@
   "license": "CC BY-SA 3.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Taj_Mahal_Palace_Hotel.jpg"
+ },
+ "stock/forest-waterfall": {
+  "title": "Unsplash+ photo",
+  "alt": "A waterfall cutting through dense green forest, seen from above",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1670959934143-f646ac034d1c",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/ganges-boat": {
+  "title": "Unsplash+ photo",
+  "alt": "The bow of a wooden boat on the calm Ganges",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1723485664001-122971f79f6b",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/safari-track": {
+  "title": "iStock image 1585845770",
+  "alt": "A safari jeep on a forest track at sunrise",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 1585845770)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/tiger-eyes": {
+  "title": "iStock image 2240541383",
+  "alt": "A tiger’s eyes looking through green leaves",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 2240541383)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/tiger-jeeps": {
+  "title": "iStock image 498682763",
+  "alt": "A tiger crossing in front of safari jeeps",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 498682763)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/tiger-lake": {
+  "title": "iStock image 835885608",
+  "alt": "A tiger walking along a lakeshore, reflected in the water",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 835885608)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/tigers-family": {
+  "title": "iStock image 1002038140",
+  "alt": "A tigress and her cubs walking through dry forest",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 1002038140)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/udaipur-palace": {
+  "title": "Unsplash+ photo",
+  "alt": "The City Palace of Udaipur above Lake Pichola",
+  "artist": "Unsplash+ contributor",
+  "license": "Unsplash+ licence held by client (to be confirmed)",
+  "licenseUrl": "https://unsplash.com/plus/license",
+  "source": "https://images.unsplash.com/premium_photo-1661964079694-ccfaf7dc8028",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/varanasi-boat": {
+  "title": "iStock image 1163455002",
+  "alt": "Varanasi ghats seen from the bow of a wooden boat",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 1163455002)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/varanasi-dawn": {
+  "title": "iStock image 827065008",
+  "alt": "Boats on the Ganges below the Varanasi ghats at sunrise",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 827065008)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
+ },
+ "stock/varanasi-ghats": {
+  "title": "iStock image 537988165",
+  "alt": "The ghats of Varanasi lit by golden evening light",
+  "artist": "iStock contributor",
+  "license": "iStock licence held by client (licence number to be added)",
+  "licenseUrl": "https://www.istockphoto.com/legal/license-agreement",
+  "source": "https://www.istockphoto.com/ (image 537988165)",
+  "note": "Supplied by client; low-resolution file, replace with full-size licensed download"
  }
 }
